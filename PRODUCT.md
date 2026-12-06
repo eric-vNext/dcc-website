@@ -54,7 +54,7 @@ Must carry over:
 Kept: Kroger Community Rewards, organization number NF831 (restored with Concept C).
 
 Dropped:
-- Everything about the Delaware Youth Chorale: it was a two-year experiment and is no longer active. Never mention it or use photos featuring youth singers.
+- The Delaware Youth Chorale as a current program: it was a two-year experiment (formed 2023) and is no longer active. It appears only as history in the heritage section (one milestone, one concert photo); no recruiting, rehearsal rows or links.
 - tithe.ly ticketing.
 - Hosting/platform credits in the footer.
 

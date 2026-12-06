@@ -40,3 +40,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - Between seasons: the phone ticket bar shows only when tickets are on sale; the concert bar links the last performed concert to YouTube.
 - Path rows: SVG arrow instead of a text glyph; hover underlines the action and nudges the arrow, no shadow. Tabular numerals only on amount chips and chronicle years.
 - Heritage section carries four archive photos from the chorus Facebook page (2010, 2013, 2014, 2015) in a wide/tall/small board layout; the 2015 photo is cropped to exclude an audience child.
+- Youth Chorale appears as history only (2023 milestone and one concert photo with its No Filter watermark intact), at the user's request; 2011 caroling photo added.
