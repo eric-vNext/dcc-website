@@ -1,9 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
-import { milestones, aroundTown } from '../data/history';
+import { milestones, aroundTown, archivePhotos } from '../data/history';
 
 const seasons = new Date().getFullYear() - site.founded;
 const places = `${aroundTown.slice(0, -1).join(', ')}, and ${aroundTown.at(-1)}`;
+const sizes: Record<string, string> = {
+  santa: '(min-width: 861px) 760px, 92vw',
+  garden: '(min-width: 861px) 420px, 46vw',
+  steps: '(min-width: 861px) 360px, 46vw',
+  group: '(min-width: 861px) 480px, 92vw',
+};
 ---
 <section id="history" class="heritage wrap" aria-labelledby="history-title">
   <div class="intro">
@@ -19,6 +26,14 @@ const places = `${aroundTown.slice(0, -1).join(', ')}, and ${aroundTown.at(-1)}`
       </li>
     ))}
   </ol>
+  <div class="archive">
+    {archivePhotos.map((p) => (
+      <figure class={`shot shot--${p.slot}`}>
+        <Image src={p.src} alt={p.alt} widths={[400, 700, 1100, 1500].filter((w) => w <= p.src.width)} sizes={sizes[p.slot]} />
+        <figcaption>{p.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
 </section>
 
 <style>
@@ -38,10 +53,39 @@ const places = `${aroundTown.slice(0, -1).join(', ')}, and ${aroundTown.at(-1)}`
   }
   .year { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
   .chronicle p { font-size: var(--story-sm); line-height: 1.5; max-width: 52ch; padding-top: 4px; }
+
+  /* Archive photos: one wide scene, one tall, two smaller, laid out like a pinned-up board rather than a uniform grid. */
+  .archive {
+    grid-column: 1 / -1;
+    display: grid; gap: 28px 24px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      "santa santa garden"
+      "group steps garden";
+    margin-top: 8px;
+  }
+  .shot { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .shot :global(img) { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: var(--r-card); display: block; }
+  .shot figcaption { margin-top: 8px; font-size: var(--label); color: var(--text-muted); line-height: 1.45; }
+  .shot--santa { grid-area: santa; }
+  .shot--santa :global(img) { aspect-ratio: 2048 / 1040; flex: none; }
+  .shot--garden { grid-area: garden; }
+  .shot--steps { grid-area: steps; align-self: start; }
+  .shot--steps :global(img) { aspect-ratio: 3 / 2; flex: none; }
+  .shot--group { grid-area: group; align-self: start; }
+  .shot--group :global(img) { aspect-ratio: 720 / 317; flex: none; }
+
   @media (max-width: 860px) {
     .heritage { grid-template-columns: 1fr; gap: 28px; }
     .chronicle li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: 16px; padding: 16px 0; }
     .year { font-size: 1.375rem; }
     .chronicle p { padding-top: 2px; }
+    .archive {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 14px;
+      grid-template-areas: "santa santa" "garden steps" "group group";
+    }
+    .shot--garden :global(img) { aspect-ratio: 2 / 3; flex: none; }
+    .shot--steps { align-self: start; }
+    .shot :global(img) { border-radius: 16px; }
   }
 </style>

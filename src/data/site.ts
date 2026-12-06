@@ -66,7 +66,8 @@ export const site = {
     youtube: 'https://www.youtube.com/channel/UC27MZhAUAzi5qXkjKlJp9Dw',
   },
 
-  photoCredit: 'Photos: No Filter Photography',
+  /** Shown after photo captions and in the footer when set. Off by request (Dec 2026). */
+  photoCredit: '',
 } as const;
 
 /** Full ticket link for a performance, through the provider setting. */

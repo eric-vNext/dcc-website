@@ -9,7 +9,7 @@ const role = (r: string) => leadership.find((p) => p.role === r)?.name ?? '';
 <section id="community" class="community wrap" aria-labelledby="community-title">
   <figure class="photo">
     <Image src={sanctuary} alt="Seen from the balcony, a full sanctuary listens as the chorus and a brass ensemble perform on a blue-carpeted stage." widths={[600, 900, 1300]} sizes="(min-width: 861px) 56vw, 92vw" />
-    <figcaption>The spring concert, May 2023. {site.photoCredit}</figcaption>
+    <figcaption>The spring concert, May 2023.{site.photoCredit && <> {site.photoCredit}</>}</figcaption>
   </figure>
   <div class="copy">
     <h2 id="community-title">Concerts close to home, priced for families.</h2>

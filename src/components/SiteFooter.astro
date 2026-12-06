@@ -19,7 +19,7 @@ const { ticketBar = false } = Astro.props;
     <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
     <a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a>
     <a href={site.social.youtube} rel="noopener" target="_blank">YouTube</a>
-    <span>{site.photoCredit}</span>
+    {site.photoCredit && <span>{site.photoCredit}</span>}
   </div>
 </footer>
 

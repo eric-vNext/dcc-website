@@ -13,6 +13,19 @@ export const milestones = [
   { year: '2026', text: 'Elisabeth von Trapp returns in April. In December, two performances of A World of Wonder.' },
 ] as const;
 
+/** Photos from the chorus's Facebook page, oldest first. Origins are embedded in each file. */
+import santa from '../assets/archive/2015-12-santa-hats.jpg';
+import steps from '../assets/archive/2014-12-church-steps.jpg';
+import garden from '../assets/archive/2013-09-garden-archway.jpg';
+import group from '../assets/archive/2010-04-group-shot.jpg';
+
+export const archivePhotos = [
+  { src: santa, slot: 'santa', caption: 'Caroling at Christmas on the Farm, Gallant Woods Farm, December 2015.', alt: 'Chorus members in Santa and elf hats sing from carol books in a farmhouse parlor while a director in a Santa hat conducts.' },
+  { src: garden, slot: 'garden', caption: 'Singing in a church garden, September 2013.', alt: 'Seen through a stone archway and open iron gate, a small group of singers performs on a brick path in a church garden for a seated audience.' },
+  { src: steps, slot: 'steps', caption: 'The December 2014 concert, Saint Peter\'s Episcopal Church.', alt: 'The chorus in red tops and black poses in rows on the steps of a stone church with a red door.' },
+  { src: group, slot: 'group', caption: 'The chorus in April 2010.', alt: 'The chorus in white shirts and black stands on a lawn in front of a stone garden archway.' },
+] as const;
+
 /** Places the chorus has sung outside its own concerts (grant presentation, 2023). */
 export const aroundTown = [
   'the Christmas tree lighting and downtown caroling',

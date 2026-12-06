@@ -27,7 +27,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Intentional differences from the reference
 - Small uppercase labels above headings kept because the approved design uses them (the detector flags them).
 - Text inputs use a darker 3:1 border (#8A8173) for WCAG 1.4.11; chips keep #CFC7BA.
-- Mobile hero shows the photo caption and credit (credit is required wherever photos appear).
+- Mobile hero shows the photo caption. Photo credits are off site-wide by request (Dec 2026).
 - Gift button reads "Give on PayPal" (hosted PayPal buttons take no preset amount); the chosen amount shows as guidance.
 - Concert bar carries the ticket-sales note on its own line under the row.
 - One ticket button per performance (user's brief), stacked at the right end of the concert bar; the comp shows a single "Get tickets" button. Both 2026 performances share one Eventbrite event, so both buttons open the same page until performances get separate ids.
@@ -39,3 +39,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - New "seasons of singing" section (#history) between Community and Give: dated chronicle from src/data/history.ts plus community performances and a YouTube link.
 - Between seasons: the phone ticket bar shows only when tickets are on sale; the concert bar links the last performed concert to YouTube.
 - Path rows: SVG arrow instead of a text glyph; hover underlines the action and nudges the arrow, no shadow. Tabular numerals only on amount chips and chronicle years.
+- Heritage section carries four archive photos from the chorus Facebook page (2010, 2013, 2014, 2015) in a wide/tall/small board layout; the 2015 photo is cropped to exclude an audience child.

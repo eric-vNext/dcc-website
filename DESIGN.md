@@ -249,7 +249,7 @@ A warm-paper neutral base with three wayfinding accents from the brand book, eac
 - **Body** (400, 17px, 1.6): running text, facts, input text.
 - **Small** (600, 15px): field labels, nav links, footer text, notes.
 - **Label** (700, 13px, 0.12em, uppercase): section labels above path-section headings and the concert bar; timeline months use the same style at 0.1em.
-- **Caption** (400, 13px, 1.45, text-muted): photo captions with credit, fine print under forms.
+- **Caption** (400, 13px, 1.45, text-muted): photo captions, fine print under forms.
 
 ### Named Rules
 **The Story Voice Rule.** Literata appears only in story paragraphs: the hero story, section ledes, and the concert subtitle. Never in headings, buttons, labels, facts, or forms.
@@ -323,7 +323,7 @@ The hero's three full-width rows (Hear, Sing, Help), each a link on its path tin
 A full-bleed ink band carrying the next concert: green label, white headline, italic Literata subtitle in mist, then date, venue and price columns in bold white over mist secondary lines, and one green ticket button per performance stacked at the right. A note sits on its own line under a faint mist rule. On phones the columns stack and buttons share a row; a matching sticky ink bar repeats title, date and a green Tickets button.
 
 ### Photo Figures
-Documentary photos at 20px radius (16px on phones), always with a caption-style line that includes the photographer credit. Text never sits on a photo.
+Documentary photos at 20px radius (16px on phones), always with a caption-style line giving the date and place. Text never sits on a photo.
 
 ## Do's and Don'ts
 
@@ -333,7 +333,7 @@ Documentary photos at 20px radius (16px on phones), always with a caption-style 
 - **Do** keep raw logo green for buttons and labels on ink; use green-deep on light grounds.
 - **Do** keep interactive targets at 44px minimum (48px for inputs and phone menu rows).
 - **Do** use the strong field edge on text inputs and the lighter chip edge on chips.
-- **Do** credit the photographer in a caption wherever a photo appears.
+- **Do** caption every photo with its date and place. Photo credits are off by request; `site.photoCredit` turns them back on.
 - **Do** use the official horizontal logo on light backgrounds only.
 
 ### Don't:

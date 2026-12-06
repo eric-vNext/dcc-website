@@ -70,7 +70,7 @@ Open decisions:
 ## Brand Commitments
 
 - Approved visual design: "Concept C: Community & Acoustic Resonance" (design-handoff/concept-c-spec.md). Figtree (stand-in for the brand face Gibson) and Literata; brand colors purple #844198, navy #012A44, pink #CE306C, teal #3197AD, green #8BBF42. Official horizontal logo on light backgrounds only.
-- Photo credit wherever photos appear: "Photos: No Filter Photography."
+- Photo credits are not shown on the site (decided Dec 2026); site.photoCredit can turn them back on.
 - No em dashes in visible copy.
 - 60th anniversary falls in 2029.
 
