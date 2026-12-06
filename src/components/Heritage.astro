@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+import { milestones, aroundTown } from '../data/history';
+
+const seasons = new Date().getFullYear() - site.founded;
+const places = `${aroundTown.slice(0, -1).join(', ')}, and ${aroundTown.at(-1)}`;
+---
+<section id="history" class="heritage wrap" aria-labelledby="history-title">
+  <div class="intro">
+    <h2 id="history-title">{seasons} seasons of singing in Delaware</h2>
+    <p class="story lede">Between concerts you may have heard us at {places}.</p>
+    <a class="watch" href={site.social.youtube} rel="noopener" target="_blank">Watch past concerts on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <ol class="chronicle">
+    {milestones.map((m) => (
+      <li>
+        <span class="year">{m.year}</span>
+        <p>{m.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .heritage {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 56px; align-items: start;
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--rule);
+  }
+  h2 { margin-bottom: 16px; font-size: var(--h2); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin-bottom: 24px; font-size: var(--story-sm); max-width: 44ch; }
+  .watch { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--teal-deep); text-underline-offset: 4px; }
+  .chronicle { list-style: none; padding: 0; margin: 0; border-top: 3px solid var(--ink); }
+  .chronicle li {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 24px;
+    padding: 20px 0; border-bottom: 1px solid var(--rule);
+  }
+  .year { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+  .chronicle p { font-size: var(--story-sm); line-height: 1.5; max-width: 52ch; padding-top: 4px; }
+  @media (max-width: 860px) {
+    .heritage { grid-template-columns: 1fr; gap: 28px; }
+    .chronicle li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: 16px; padding: 16px 0; }
+    .year { font-size: 1.375rem; }
+    .chronicle p { padding-top: 2px; }
+  }
+</style>

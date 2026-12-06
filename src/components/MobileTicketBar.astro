@@ -12,7 +12,7 @@ const detail =
       ? `${fmt.short(first)} · tickets soon`
       : c?.data.announceNote ?? 'Announced here soon';
 ---
-{c && (
+{c && featured?.mode === 'tickets' && (
   <aside class="ticket-bar on-dark" aria-label="Next concert">
     <div class="info">
       <p class="title">{c.data.title}</p>

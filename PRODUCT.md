@@ -82,6 +82,8 @@ Open decisions:
 ## Evidence on Hand
 
 Real, usable:
+- Mission (board-adopted, 2023 grant presentation): "We sing to stir emotion, advance the arts, and make quality music accessible to all in our community."
+- Community performances (same source): Christmas tree lighting and downtown caroling, Willow Brook, Grady Memorial Hospital hospice remembrance, Lessons & Carols with the OWU choral society, Central Ohio Symphony July Fourth concert (2019).
 - Concert photography from 2022–2023 performances (on current site: Home1.jpeg, DCC-May-2023-Concert-*.jpg).
 - Poster art for past concerts, 2009–2022 (21 files in the Photo Gallery plugin), plus the 2026 "A World of Wonder" poster.
 - Bios and photos: Joshua Brodbeck (Artistic Director), Daniel D. Hursey (Director Emeritus), Nathan Hamm (Accompanist); guest bios for Elisabeth von Trapp and Jon Powers.

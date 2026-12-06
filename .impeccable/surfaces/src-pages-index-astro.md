@@ -32,3 +32,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - Concert bar carries the ticket-sales note on its own line under the row.
 - One ticket button per performance (user's brief), stacked at the right end of the concert bar; the comp shows a single "Get tickets" button. Both 2026 performances share one Eventbrite event, so both buttons open the same page until performances get separate ids.
 - Path-row slide/shadow hover only on devices with a fine pointer (comp shows color only; avoids sticky hover on touch).
+
+## Changes after the AI-tell critique (2026-12-06, user-approved: rewrite copy, add heritage section, all six fixes)
+- Copy from the Concept C mockup rewritten to plain facts; mission is the board-adopted statement (2023 grant presentation, Fundraising folder), stored in site.mission.
+- Uppercase labels above the Join, Give and concert-bar headings removed; the concert heading reads "Next concert: <title>". Timeline step labels stay.
+- New "seasons of singing" section (#history) between Community and Give: dated chronicle from src/data/history.ts plus community performances and a YouTube link.
+- Between seasons: the phone ticket bar shows only when tickets are on sale; the concert bar links the last performed concert to YouTube.
+- Path rows: SVG arrow instead of a text glyph; hover underlines the action and nudges the arrow, no shadow. Tabular numerals only on amount chips and chronicle years.

@@ -15,22 +15,22 @@ const hearAction =
     ? { long: `Tickets for ${fmt.monthDay(firstDate)}`, short: fmt.monthDay(firstDate) }
     : c?.data.status === 'announced' && firstDate
       ? { long: `${fmt.monthDay(firstDate)}: get notified`, short: 'Get notified' }
-      : { long: `${c?.data.season === 'holiday' ? 'Holiday' : 'Spring'} concert: get notified`, short: 'Get notified' };
+      : { long: `${c?.data.season === 'holiday' ? 'Holiday' : 'Spring'} concert details`, short: 'Next concert' };
 
 const paths = [
   { tone: 'hear', href: '#concert', long: "I'd like to hear a concert", short: 'Hear a concert', action: hearAction },
-  { tone: 'sing', href: '#join', long: "I'd like to sing", short: 'Sing with us', action: { long: 'Audition in January', short: 'Audition' } },
-  { tone: 'help', href: '#give', long: "I'd like to help", short: 'Help out', action: { long: 'Give in two minutes', short: 'Give' } },
+  { tone: 'sing', href: '#join', long: "I'd like to sing", short: 'Sing with us', action: { long: 'Request an audition', short: 'Audition' } },
+  { tone: 'help', href: '#give', long: "I'd like to help", short: 'Help out', action: { long: 'Give online or by mail', short: 'Give' } },
 ];
 ---
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title">Every Monday night, Delaware sings.</h1>
     <p class="story hero-story">
-      <span class="long">Since {site.founded}, neighbors from across Delaware County have gathered at {site.rehearsal.place} to rehearse, laugh, and fill the sanctuary with music twice a year.</span>
+      <span class="long">Since {site.founded}, singers from across Delaware County have rehearsed on Monday nights at {site.rehearsal.place}. Twice a year, we put on a concert for our neighbors.</span>
       <span class="short">Neighbors making music together since {site.founded}.</span>
     </p>
-    <h2 class="paths-title" id="paths-title">What brings you here?</h2>
+    <h2 class="sr-only" id="paths-title">Where to next</h2>
     <ul class="paths" aria-labelledby="paths-title">
       {paths.map((p) => (
         <li>
@@ -38,7 +38,7 @@ const paths = [
             <span><span class="long">{p.long}</span><span class="short">{p.short}</span></span>
             <span class="path-action">
               <span class="long">{p.action.long}</span><span class="short">{p.action.short}</span>
-              <span aria-hidden="true"> →</span>
+              <svg class="arrow" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" /></svg>
             </span>
           </a>
         </li>
@@ -49,7 +49,7 @@ const paths = [
   <figure class="collage">
     <Image class="photo-main" src={preconcert} alt="A chorus leader in a dark suit talks with singers in concert black in a rehearsal room before the concert." widths={[480, 760, 1100]} sizes="(min-width: 1100px) 520px, (min-width: 861px) 45vw, 92vw" loading="eager" fetchpriority="high" />
     <Image class="photo-small" src={backstage} alt="Singers in concert black wait on rows of chairs before the concert; two share a laugh." widths={[400, 640]} sizes="(min-width: 861px) 340px, 1px" />
-    <figcaption>Notes and nerves before the spring concert, May 2023. {site.photoCredit}</figcaption>
+    <figcaption>Before the spring concert, May 2023. {site.photoCredit}</figcaption>
   </figure>
 </section>
 
@@ -62,19 +62,19 @@ const paths = [
   h1 { font-size: var(--h1); line-height: 1.02; font-weight: 800; letter-spacing: -0.025em; }
   .hero-story { margin: 22px 0 30px; font-size: var(--story); max-width: 40ch; }
   .short { display: none; }
-  .paths-title { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--text-muted); }
   .paths { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .path {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     min-height: 44px; padding: 18px 22px; border-radius: var(--r-row);
     color: var(--ink); font-weight: 700; font-size: 1.125rem; text-decoration: none;
-    transition: transform 160ms ease, box-shadow 160ms ease;
   }
   .path:hover { color: var(--ink); }
+  .path-action { text-align: right; flex: none; display: inline-flex; align-items: center; gap: 8px; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .arrow { flex: none; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
   @media (hover: hover) and (pointer: fine) {
-    .path:hover { transform: translateX(3px); box-shadow: 0 6px 16px -10px rgb(19 38 47 / 0.35); }
+    .path:hover .path-action > span { text-decoration: underline; }
+    .path:hover .arrow { transform: translateX(3px); }
   }
-  .path-action { text-align: right; flex: none; }
   .path--hear { background: var(--tint-hear); }
   .path--hear .path-action { color: var(--teal-deep); }
   .path--sing { background: var(--tint-sing); }
@@ -105,7 +105,6 @@ const paths = [
     .hero-story { margin: 12px 0 16px; }
     .long { display: none; }
     .short { display: inline; }
-    .paths-title { margin-bottom: 8px; }
     .paths { gap: 8px; }
     .path { padding: 14px 16px; border-radius: 12px; font-size: var(--body); }
     .path-action { font-size: 14px; }

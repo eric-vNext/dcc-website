@@ -6,6 +6,8 @@ export const site = {
   name: 'Delaware Community Chorus',
   tagline: 'Sharing the gift of song to Central Ohio since 1969.',
   founded: 1969,
+  /** Mission statement as adopted by the board (2023 grant presentation, Fundraising folder). */
+  mission: 'We sing to stir emotion, advance the arts, and make quality music accessible to all in our community.',
   timeZone: 'America/New_York',
 
   /**

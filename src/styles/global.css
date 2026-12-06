@@ -124,7 +124,7 @@ a:hover { color: var(--purple-deep); }
 }
 .chip:hover { border-color: var(--text-muted); }
 .chip--pill { border-radius: 999px; }
-.chip, .btn { font-variant-numeric: tabular-nums; }
+.chip { font-variant-numeric: tabular-nums; }
 
 /* Fields */
 .field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: var(--small); color: var(--text); }

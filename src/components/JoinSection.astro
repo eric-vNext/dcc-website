@@ -1,18 +1,16 @@
 ---
 import AuditionForm from './AuditionForm.astro';
 import { site } from '../data/site';
+import { leadership } from '../data/leadership';
+
+const director = leadership.find((p) => p.role === 'Artistic Director')?.name ?? 'our director';
 ---
 <section id="join" class="join" aria-labelledby="join-title">
   <div class="wrap join-inner">
     <div class="join-copy">
-      <p class="eyebrow">Join the chorus</p>
-      <h2 id="join-title">Thinking about singing? Start here.</h2>
-      <p class="story lede">The chorus welcomes all who wish to join. Membership is by audition, and January, when spring rehearsals start, is the easiest time to come aboard. Tell us a little about yourself and our Artistic Director will reply to set up a time.</p>
-      <ul class="facts">
-        <li>Rehearsals: {site.rehearsal.when}</li>
-        <li>{site.rehearsal.place}, {site.rehearsal.address}</li>
-        <li>Season: {site.rehearsal.season}</li>
-      </ul>
+      <h2 id="join-title">Auditions open in January.</h2>
+      <p class="story lede">Adults of every experience level are welcome to audition. Spring rehearsals start in January, so that is the easiest time to join, but you can ask any time. Tell us a little about yourself and {director}, our Artistic Director, will write back to set up a time.</p>
+      <p class="facts">We rehearse <strong>{site.rehearsal.when}</strong> at {site.rehearsal.place}, {site.rehearsal.address}, from {site.rehearsal.season}.</p>
     </div>
     <AuditionForm />
   </div>
@@ -21,9 +19,9 @@ import { site } from '../data/site';
 <style>
   .join { background: var(--tint-sing); }
   .join-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; padding-block: var(--section-y); align-items: start; }
-  .eyebrow { color: var(--purple-deep); }
-  h2 { margin: 8px 0 18px; font-size: var(--h2-lg); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 18px; font-size: var(--h2-lg); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
   .lede { margin-bottom: 24px; font-size: var(--story-sm); }
-  .facts { padding-left: 20px; color: var(--text); display: grid; gap: 4px; }
+  .facts { max-width: 46ch; color: var(--text); }
+  .facts strong { font-weight: 700; white-space: nowrap; }
   @media (max-width: 860px) { .join-inner { grid-template-columns: 1fr; gap: 32px; } }
 </style>

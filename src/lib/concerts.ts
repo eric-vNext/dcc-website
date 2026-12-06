@@ -64,6 +64,15 @@ export async function featuredConcert(): Promise<Featured | undefined> {
   };
 }
 
+/** The most recent performed concert, for a "missed it?" line between seasons. */
+export async function lastPerformed(): Promise<Concert | undefined> {
+  const all = await getCollection('concerts');
+  const firstDate = (c: Concert) => c.data.performances[0]?.date.getTime() ?? 0;
+  return all
+    .filter((c) => c.data.status === 'performed')
+    .sort((a, b) => b.data.year - a.data.year || firstDate(b) - firstDate(a))[0];
+}
+
 export const priceLine = (c: Concert) => `$${c.data.prices.adult} adults · $${c.data.prices.student} students`;
 export const fromPrice = (c: Concert) => `from $${Math.min(c.data.prices.adult, c.data.prices.student)}`;
 export { site, newsletterHref };

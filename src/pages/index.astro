@@ -7,6 +7,7 @@ import NextConcertBar from '../components/NextConcertBar.astro';
 import SeasonTimeline from '../components/SeasonTimeline.astro';
 import JoinSection from '../components/JoinSection.astro';
 import Community from '../components/Community.astro';
+import Heritage from '../components/Heritage.astro';
 import GiveSection from '../components/GiveSection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileTicketBar from '../components/MobileTicketBar.astro';
@@ -25,8 +26,9 @@ const ticketsLabel = featured?.mode === 'tickets' ? 'Tickets' : 'Get notified';
     <SeasonTimeline />
     <JoinSection />
     <Community />
+    <Heritage />
     <GiveSection />
   </main>
-  <SiteFooter />
+  <SiteFooter ticketBar={featured?.mode === 'tickets'} />
   <MobileTicketBar featured={featured} />
 </Base>

@@ -4,7 +4,6 @@ import sanctuary from '../assets/photos/sanctuary-overhead.jpg';
 import { site } from '../data/site';
 import { leadership } from '../data/leadership';
 
-const years = new Date().getFullYear() - site.founded;
 const role = (r: string) => leadership.find((p) => p.role === r)?.name ?? '';
 ---
 <section id="community" class="community wrap" aria-labelledby="community-title">
@@ -13,11 +12,10 @@ const role = (r: string) => leadership.find((p) => p.role === r)?.name ?? '';
     <figcaption>The spring concert, May 2023. {site.photoCredit}</figcaption>
   </figure>
   <div class="copy">
-    <h2 id="community-title">The audience is our neighbors.</h2>
-    <p class="story lede">Our mission is simple: bring quality vocal music to Delaware and the surrounding communities. That means concerts close to home, priced so families can come, with seats for children under five at no charge.</p>
+    <h2 id="community-title">Concerts close to home, priced for families.</h2>
+    <p class="story lede">{site.mission} So our concerts stay in Delaware churches, students pay less, and children under five come free.</p>
     <dl class="facts">
-      <div><dt>Since {site.founded}</dt><dd>{years} years of concerts in Delaware</dd></div>
-      <div><dt>Twice a year</dt><dd>Holiday and spring showcase concerts</dd></div>
+      <div><dt>Twice a year</dt><dd>A December holiday concert and a spring concert</dd></div>
       <div><dt>Led by</dt><dd>{role('Artistic Director')}, Artistic Director, and {role('Accompanist')}, Accompanist, following Director Emeritus {role('Director Emeritus')}</dd></div>
     </dl>
   </div>

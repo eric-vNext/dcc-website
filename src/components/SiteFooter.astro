@@ -3,8 +3,11 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/dcc-logo-horizontal.png';
 import NewsletterForm from './NewsletterForm.astro';
 import { site } from '../data/site';
+
+interface Props { ticketBar?: boolean }
+const { ticketBar = false } = Astro.props;
 ---
-<footer class="site-footer wrap" id="contact">
+<footer class:list={["site-footer wrap", { "has-ticket-bar": ticketBar }]} id="contact">
   <div class="id">
     <Image src={logo} alt="Delaware Community Chorus" height={42} densities={[1, 2]} />
     <p>{site.tagline}</p>
@@ -36,7 +39,7 @@ import { site } from '../data/site';
   .meta a { min-height: 44px; }
   @media (max-width: 860px) {
     /* room for the sticky ticket bar */
-    .site-footer { padding-bottom: calc(36px + 96px); }
+    .site-footer.has-ticket-bar { padding-bottom: calc(36px + 96px); }
     .meta { flex-direction: column; gap: 0; }
   }
 </style>

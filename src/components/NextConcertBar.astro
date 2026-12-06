@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { fmt, timesText, priceLine, type Featured } from '../lib/concerts';
+import { fmt, timesText, priceLine, lastPerformed, type Featured } from '../lib/concerts';
 
 interface Props { featured?: Featured }
 const { featured } = Astro.props;
@@ -8,6 +8,7 @@ const c = featured?.concert;
 const d = c?.data;
 const first = d?.performances[0]?.date;
 const many = (featured?.tickets.length ?? 0) > 1;
+const past = await lastPerformed();
 ---
 <section id="concert" class="concert on-dark" aria-labelledby="concert-title">
   <div class="wrap concert-inner">
@@ -15,8 +16,7 @@ const many = (featured?.tickets.length ?? 0) > 1;
       <>
         <div class="info">
         <div class="col col-title">
-          <p class="eyebrow">Next concert</p>
-          <h2 id="concert-title">{d.title}</h2>
+          <h2 id="concert-title"><span class="pre">Next concert:</span> {d.title}</h2>
           {d.subtitle && <p class="sub story">{d.subtitle}</p>}
         </div>
         {first ? (
@@ -54,11 +54,13 @@ const many = (featured?.tickets.length ?? 0) > 1;
             : <a class="btn btn-green" href={featured?.notifyHref ?? '#newsletter'}>Get notified</a>}
         </div>
         {featured?.mode === 'tickets' && <p class="note">{site.tickets.note}</p>}
+        {featured?.mode !== 'tickets' && past && (
+          <p class="note">Missed {past.data.title}? <a href={past.data.youtube ?? site.social.youtube} rel="noopener" target="_blank">Watch our concerts on YouTube<span class="sr-only"> (opens in a new tab)</span></a></p>
+        )}
       </>
     ) : (
       <div class="col col-title">
-        <p class="eyebrow">Next concert</p>
-        <h2 id="concert-title">Announced here soon</h2>
+        <h2 id="concert-title"><span class="pre">Next concert:</span> announced here soon</h2>
         <a class="btn btn-green" href="#newsletter">Get notified</a>
       </div>
     )}
@@ -80,7 +82,8 @@ const many = (featured?.tickets.length ?? 0) > 1;
     .col:not(.col-title) p { white-space: nowrap; }
     .sub { white-space: nowrap; }
   }
-  .eyebrow { color: var(--green); }
+  .pre { color: var(--green); }
+  .note a { color: var(--white); }
   h2 { color: var(--white); font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.125rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
   .sub { font-style: italic; color: var(--on-dark-soft); }
   .strong { font-weight: 700; }
@@ -88,7 +91,6 @@ const many = (featured?.tickets.length ?? 0) > 1;
   .actions { display: flex; flex-direction: column; gap: 10px; justify-self: end; }
   .actions .btn { padding: 16px 28px; font-size: var(--body); }
   .note { grid-column: 1 / -1; font-size: var(--small); color: var(--on-dark-soft); max-width: 72ch; padding-top: 14px; border-top: 1px solid rgb(201 215 221 / 0.22); }
-  .soft, .strong { font-variant-numeric: tabular-nums; }
   .actions .btn { white-space: nowrap; }
   @media (max-width: 720px) {
     .concert-inner { grid-template-columns: 1fr; padding-block: 32px; gap: 18px; }
