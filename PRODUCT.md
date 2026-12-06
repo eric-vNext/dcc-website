@@ -17,7 +17,7 @@ Hosting: undecided (current site is WordPress + BoldGrid on DreamHost; DEPLOY.md
 **Three equal paths (Concept C): hear a concert, sing, help.** Concertgoers remain the largest group: Local Central Ohio audience, skewing older, many of them returning ticket buyers. Their job: find out what the next concert is, when and where it is, how much it costs, and get a ticket, often on a phone on the way or the week before. Legibility and certainty (date, time, address, "can I pay at the door?") matter more than anything else.
 
 **Also served on the homepage:**
-- Prospective singers (adults, by audition), looking for rehearsal details and how to audition; January is the easiest time to join.
+- Prospective singers (adults, by audition), looking for rehearsal details and how to audition; auditions are held at the start of each semester (September and January).
 - Donors and supporters.
 
 **Maintainer:** the site owner, comfortable with code; edits content files and redeploys. No non-technical CMS required.
@@ -37,7 +37,7 @@ Emphasize, in this order of truth (all confirmed):
 ## Operating Context
 
 - Rehearsals: Monday evenings 7–9 p.m., Asbury United Methodist Church, 55 W Lincoln Ave, Delaware, OH. Season runs roughly Labor Day to Memorial Day, with a holiday break and January restart for the spring concert.
-- Membership is by audition, arranged through the Artistic Director.
+- Membership is by audition, arranged through the Artistic Director, at the start of each semester (September and January).
 - Concerts happen at local churches (e.g. Asbury UMC, Holy Trinity Lutheran); some concerts run two performances in a day.
 - Concerts have been recorded and streamed to YouTube since the pandemic.
 
