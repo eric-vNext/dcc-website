@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import sanctuary from '../assets/photos/sanctuary-overhead.jpg';
+import { site } from '../data/site';
+import { leadership } from '../data/leadership';
+
+const years = new Date().getFullYear() - site.founded;
+const role = (r: string) => leadership.find((p) => p.role === r)?.name ?? '';
+---
+<section id="community" class="community wrap" aria-labelledby="community-title">
+  <figure class="photo">
+    <Image src={sanctuary} alt="Seen from the balcony, a full sanctuary listens as the chorus and a brass ensemble perform on a blue-carpeted stage." widths={[600, 900, 1300]} sizes="(min-width: 861px) 56vw, 92vw" />
+    <figcaption>The spring concert, May 2023. {site.photoCredit}</figcaption>
+  </figure>
+  <div class="copy">
+    <h2 id="community-title">The audience is our neighbors.</h2>
+    <p class="story lede">Our mission is simple: bring quality vocal music to Delaware and the surrounding communities. That means concerts close to home, priced so families can come, with seats for children under five at no charge.</p>
+    <dl class="facts">
+      <div><dt>Since {site.founded}</dt><dd>{years} years of concerts in Delaware</dd></div>
+      <div><dt>Twice a year</dt><dd>Holiday and spring showcase concerts</dd></div>
+      <div><dt>Led by</dt><dd>{role('Artistic Director')}, Artistic Director, and {role('Accompanist')}, Accompanist, following Director Emeritus {role('Director Emeritus')}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .community { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: var(--section-y); }
+  .photo :global(img) { width: 100%; height: 460px; object-fit: cover; border-radius: var(--r-card); }
+  figcaption { margin-top: 8px; font-size: var(--label); color: var(--text-muted); }
+  h2 { margin-bottom: 16px; font-size: var(--h2); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
+  .lede { margin-bottom: 24px; font-size: var(--story-sm); }
+  .facts { border-top: 1px solid var(--rule); }
+  .facts div { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  dt { font-weight: 800; color: var(--teal-deep); min-width: 100px; flex: none; }
+  dd { margin: 0; }
+  @media (max-width: 860px) {
+    .community { grid-template-columns: 1fr; gap: 24px; }
+    .photo :global(img) { height: 260px; }
+    .facts div { flex-direction: column; gap: 2px; }
+  }
+</style>

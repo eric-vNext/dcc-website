@@ -1,0 +1,100 @@
+---
+import { site } from '../data/site';
+import { fmt, timesText, priceLine, type Featured } from '../lib/concerts';
+
+interface Props { featured?: Featured }
+const { featured } = Astro.props;
+const c = featured?.concert;
+const d = c?.data;
+const first = d?.performances[0]?.date;
+const many = (featured?.tickets.length ?? 0) > 1;
+---
+<section id="concert" class="concert on-dark" aria-labelledby="concert-title">
+  <div class="wrap concert-inner">
+    {c && d ? (
+      <>
+        <div class="info">
+        <div class="col col-title">
+          <p class="eyebrow">Next concert</p>
+          <h2 id="concert-title">{d.title}</h2>
+          {d.subtitle && <p class="sub story">{d.subtitle}</p>}
+        </div>
+        {first ? (
+          <div class="col">
+            <p class="strong">{fmt.long(first)}</p>
+            <p class="soft">{timesText(c)}</p>
+          </div>
+        ) : (
+          <div class="col">
+            <p class="strong">{d.announceNote}</p>
+            <p class="soft">Usually {d.season === 'spring' ? 'April or May' : 'early December'}</p>
+          </div>
+        )}
+        {d.venue && (
+          <div class="col">
+            <p class="strong">{d.venue.short ?? d.venue.name}</p>
+            <p class="soft">{d.venue.address}</p>
+          </div>
+        )}
+        {featured?.mode === 'tickets' && (
+          <div class="col">
+            <p class="strong">{priceLine(c)}</p>
+            <p class="soft">Children under {d.prices.childrenFreeUnder} free</p>
+          </div>
+        )}
+        </div>
+        <div class="actions">
+          {featured?.mode === 'tickets'
+            ? featured.tickets.map((t) => (
+                <a class="btn btn-green" href={t.href} rel="noopener" target="_blank">
+                  {many ? <>{t.label} tickets</> : 'Get tickets'}
+                  <span class="sr-only"> for {d.title} on {site.tickets.provider} (opens in a new tab)</span>
+                </a>
+              ))
+            : <a class="btn btn-green" href={featured?.notifyHref ?? '#newsletter'}>Get notified</a>}
+        </div>
+        {featured?.mode === 'tickets' && <p class="note">{site.tickets.note}</p>}
+      </>
+    ) : (
+      <div class="col col-title">
+        <p class="eyebrow">Next concert</p>
+        <h2 id="concert-title">Announced here soon</h2>
+        <a class="btn btn-green" href="#newsletter">Get notified</a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .concert { background: var(--ink); color: var(--white); scroll-margin-top: 0; }
+  .concert-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: center; padding-block: 36px; }
+  .info { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; min-width: 0; }
+  .concert-inner > .col-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; grid-column: 1 / -1; }
+  .col { flex: 1 1 150px; min-width: 0; }
+  .col-title { flex: 1.6 1 270px; }
+  .info { column-gap: 32px; }
+  @media (min-width: 1100px) {
+    .info { flex-wrap: nowrap; justify-content: space-between; }
+    .col { flex: 0 1 auto; }
+    .col-title { flex: 1 1 auto; }
+    .col:not(.col-title) p { white-space: nowrap; }
+    .sub { white-space: nowrap; }
+  }
+  .eyebrow { color: var(--green); }
+  h2 { color: var(--white); font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.125rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+  .sub { font-style: italic; color: var(--on-dark-soft); }
+  .strong { font-weight: 700; }
+  .soft { color: var(--on-dark-soft); }
+  .actions { display: flex; flex-direction: column; gap: 10px; justify-self: end; }
+  .actions .btn { padding: 16px 28px; font-size: var(--body); }
+  .note { grid-column: 1 / -1; font-size: var(--small); color: var(--on-dark-soft); max-width: 72ch; padding-top: 14px; border-top: 1px solid rgb(201 215 221 / 0.22); }
+  .soft, .strong { font-variant-numeric: tabular-nums; }
+  .actions .btn { white-space: nowrap; }
+  @media (max-width: 720px) {
+    .concert-inner { grid-template-columns: 1fr; padding-block: 32px; gap: 18px; }
+    .info { gap: 14px 24px; }
+    .col { flex-basis: 100%; }
+    .actions { flex-direction: row; justify-self: stretch; }
+    .actions .btn { flex: 1 1 0; padding: 14px 12px; min-height: 52px; }
+  }
+</style>

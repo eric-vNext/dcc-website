@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/dcc-logo-horizontal.png';
+
+interface Props { ticketsHref: string; ticketsLabel: string }
+const { ticketsHref, ticketsLabel } = Astro.props;
+
+const links = [
+  { href: '#concert', label: 'Concerts' },
+  { href: '#join', label: 'Join the chorus' },
+  { href: '#community', label: 'Our story' },
+  { href: '#give', label: 'Give' },
+];
+---
+<header class="site-header wrap">
+  <a class="logo" href={import.meta.env.BASE_URL}>
+    <Image src={logo} alt="Delaware Community Chorus, established 1969" height={48} densities={[1, 2]} loading="eager" />
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+    <span class="sr-only" data-menu-label>Open menu</span>
+    <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path class="bar-top" d="M1 1h18" /><path class="bar-mid" d="M1 7h18" /><path class="bar-bot" d="M1 13h18" />
+    </svg>
+  </button>
+  <nav id="site-nav" class="nav" aria-label="Main" data-menu>
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      <li><a class="btn btn-teal nav-tickets" href={ticketsHref}>{ticketsLabel}</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Disclosure menu for phones: toggles with the button, closes on Escape,
+  // on link choice, and on a click outside. Focus is never trapped.
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  if (btn && menu && label) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close menu' : 'Open menu';
+      menu.classList.toggle('is-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(t) && !btn.contains(t)) set(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 32px; padding-block: 18px;
+  }
+  .logo { display: block; border-radius: 6px; }
+  .logo img { height: 48px; width: auto; }
+  .nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
+  .nav a:not(.btn) {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--text); font-weight: 600; font-size: var(--small); text-decoration: none;
+  }
+  .nav a:not(.btn):hover { color: var(--purple-deep); text-decoration: underline; text-decoration-thickness: 2px; }
+  .nav-tickets { font-size: var(--small); padding-inline: 20px; }
+  .menu-btn { display: none; }
+
+  @media (max-width: 860px) {
+    .site-header { padding-block: 12px; gap: 12px; }
+    .logo img { height: 34px; }
+    :global(html.js) .menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border: 0; border-radius: var(--r-control);
+      background: var(--tint-hear); color: var(--ink); cursor: pointer;
+    }
+    :global(html.js) .menu-btn[aria-expanded='true'] { background: var(--ink); color: var(--white); }
+    .menu-btn path { transition: transform 180ms ease, opacity 180ms ease; transform-origin: center; transform-box: fill-box; }
+    .menu-btn[aria-expanded='true'] .bar-top { transform: translateY(6px) rotate(45deg); }
+    .menu-btn[aria-expanded='true'] .bar-mid { opacity: 0; }
+    .menu-btn[aria-expanded='true'] .bar-bot { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Without JavaScript the links stay visible in a wrapped row. */
+    .nav { flex-basis: 100%; }
+    :global(html.js) .nav {
+      display: none;
+      position: absolute; left: var(--gutter); right: var(--gutter); top: 100%; z-index: 30;
+      background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-row);
+      box-shadow: 0 12px 28px -12px rgb(19 38 47 / 0.35);
+      padding: 8px;
+    }
+    :global(html.js) .nav.is-open { display: block; }
+    :global(html.js) .nav ul { flex-direction: column; align-items: stretch; gap: 2px; }
+    :global(html.js) .nav a:not(.btn) { font-size: var(--body); padding: 0 12px; border-radius: var(--r-control); min-height: 48px; }
+    :global(html.js) .nav a:not(.btn):hover { background: var(--tint-hear); text-decoration: none; }
+    :global(html.js) .nav-tickets { margin-top: 6px; min-height: 48px; font-size: var(--body); }
+  }
+</style>

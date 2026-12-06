@@ -1,0 +1,53 @@
+---
+import { site, newsletterHref } from '../data/site';
+
+const url = site.newsletter.url;
+const fallback = site.newsletter.fallbackEmail;
+const subject = 'Please add me to the concert news list';
+---
+{url ? (
+  <div class="newsletter" id="newsletter">
+    <p class="label">Concert news by email</p>
+    <a class="btn btn-teal" href={url} rel="noopener" target="_blank">Sign up<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+) : (
+  <form
+    class="newsletter"
+    id="newsletter"
+    action={newsletterHref()}
+    method="post"
+    enctype="text/plain"
+    data-newsletter
+    data-to={fallback}
+    data-subject={subject}
+  >
+    <label class="field">Concert news by email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required /></label>
+    <button type="submit" class="btn btn-teal">Sign up</button>
+    <p class="status" role="status" aria-live="polite" data-newsletter-status></p>
+  </form>
+)}
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-newsletter]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-newsletter-status]')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const email = String(new FormData(form).get('email') || '');
+      const href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject || '')}&body=${encodeURIComponent(`Please add ${email} to the concert news list.`)}`;
+      status.textContent = 'Your email app should open with the request filled in. Press send there to finish.';
+      window.location.href = href;
+    });
+  }
+</script>
+
+<style>
+  .newsletter { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; scroll-margin-top: 2rem; }
+  .newsletter .field { flex: 1 1 200px; font-size: var(--body); }
+  .newsletter .field input::placeholder { color: var(--text-muted); }
+  .newsletter .btn { min-height: 48px; padding-inline: 22px; }
+  .label { flex-basis: 100%; font-weight: 600; color: var(--text); }
+  .status { flex-basis: 100%; font-size: var(--small); color: var(--teal-deep); font-weight: 600; }
+  .status:empty { display: none; }
+</style>

@@ -1,0 +1,29 @@
+---
+import AuditionForm from './AuditionForm.astro';
+import { site } from '../data/site';
+---
+<section id="join" class="join" aria-labelledby="join-title">
+  <div class="wrap join-inner">
+    <div class="join-copy">
+      <p class="eyebrow">Join the chorus</p>
+      <h2 id="join-title">Thinking about singing? Start here.</h2>
+      <p class="story lede">The chorus welcomes all who wish to join. Membership is by audition, and January, when spring rehearsals start, is the easiest time to come aboard. Tell us a little about yourself and our Artistic Director will reply to set up a time.</p>
+      <ul class="facts">
+        <li>Rehearsals: {site.rehearsal.when}</li>
+        <li>{site.rehearsal.place}, {site.rehearsal.address}</li>
+        <li>Season: {site.rehearsal.season}</li>
+      </ul>
+    </div>
+    <AuditionForm />
+  </div>
+</section>
+
+<style>
+  .join { background: var(--tint-sing); }
+  .join-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; padding-block: var(--section-y); align-items: start; }
+  .eyebrow { color: var(--purple-deep); }
+  h2 { margin: 8px 0 18px; font-size: var(--h2-lg); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  .lede { margin-bottom: 24px; font-size: var(--story-sm); }
+  .facts { padding-left: 20px; color: var(--text); display: grid; gap: 4px; }
+  @media (max-width: 860px) { .join-inner { grid-template-columns: 1fr; gap: 32px; } }
+</style>

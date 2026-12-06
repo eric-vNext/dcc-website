@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: Delaware Community Chorus",
+  "extensions": {
+    "colorMeta": {
+      "teal-deep": {
+        "role": "primary",
+        "displayName": "Harbor Teal",
+        "canonical": "#1f6e80",
+        "tonalRamp": [
+          "#000e14",
+          "#002a34",
+          "#114a57",
+          "#266b7c",
+          "#4b8d9e",
+          "#79afbe",
+          "#a7d2dd",
+          "#d5f5fe"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Logo Teal",
+        "canonical": "#3197ad",
+        "tonalRamp": [
+          "#000e14",
+          "#012a33",
+          "#004b59",
+          "#146d7e",
+          "#3590a4",
+          "#6cb1c2",
+          "#9ed4e1",
+          "#d4f5fe"
+        ]
+      },
+      "tint-hear": {
+        "role": "primary",
+        "displayName": "Hear Tint",
+        "canonical": "#e7f3f5",
+        "tonalRamp": [
+          "#080c0c",
+          "#212627",
+          "#3c4445",
+          "#5a6365",
+          "#7b8486",
+          "#9ea7a8",
+          "#c4cbcc",
+          "#eaf0f0"
+        ]
+      },
+      "purple-deep": {
+        "role": "secondary",
+        "displayName": "Choir Robe Purple",
+        "canonical": "#6e2f84",
+        "tonalRamp": [
+          "#15011d",
+          "#351341",
+          "#592b69",
+          "#7e4593",
+          "#a267b8",
+          "#c18fd4",
+          "#e0b8f0",
+          "#f8e8fe"
+        ]
+      },
+      "purple": {
+        "role": "secondary",
+        "displayName": "Logo Purple",
+        "canonical": "#844198",
+        "tonalRamp": [
+          "#16011d",
+          "#361241",
+          "#5a2a68",
+          "#804493",
+          "#a465b7",
+          "#c38ed3",
+          "#e2b7f0",
+          "#f9e8fe"
+        ]
+      },
+      "tint-sing": {
+        "role": "secondary",
+        "displayName": "Sing Tint",
+        "canonical": "#f1eaf4",
+        "tonalRamp": [
+          "#0c0a0d",
+          "#272428",
+          "#444046",
+          "#645f67",
+          "#868088",
+          "#a8a3aa",
+          "#cbc7cd",
+          "#f0edf2"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Logo Pink",
+        "canonical": "#ce306c",
+        "tonalRamp": [
+          "#210008",
+          "#4b001f",
+          "#7c023a",
+          "#ad1b57",
+          "#d54677",
+          "#f1799b",
+          "#feb0c3",
+          "#ffe8ed"
+        ]
+      },
+      "green-deep": {
+        "role": "tertiary",
+        "displayName": "Hedgerow Green",
+        "canonical": "#4c6e1d",
+        "tonalRamp": [
+          "#050f00",
+          "#1a2b00",
+          "#324b11",
+          "#4d6d25",
+          "#6e8f47",
+          "#93b075",
+          "#bad3a3",
+          "#e3f6d1"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Logo Green",
+        "canonical": "#8bbf42",
+        "tonalRamp": [
+          "#040f00",
+          "#1a2b00",
+          "#314b04",
+          "#4a6e07",
+          "#65931b",
+          "#8cb45c",
+          "#b5d690",
+          "#dff9c4"
+        ]
+      },
+      "tint-help": {
+        "role": "tertiary",
+        "displayName": "Help Tint",
+        "canonical": "#f0f6e6",
+        "tonalRamp": [
+          "#0a0c07",
+          "#24261f",
+          "#40443a",
+          "#5f6357",
+          "#808577",
+          "#a3a79c",
+          "#c7cbc1",
+          "#edf0e8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fffdf8",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#13262f",
+        "tonalRamp": [
+          "#060c10",
+          "#1c272c",
+          "#36454c",
+          "#51656e",
+          "#728690",
+          "#97a8b1",
+          "#beccd3",
+          "#e6f0f6"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Body Slate",
+        "canonical": "#22303a",
+        "tonalRamp": [
+          "#070c10",
+          "#1e262c",
+          "#39444c",
+          "#55636e",
+          "#768590",
+          "#9aa7b1",
+          "#c0cbd3",
+          "#e8f0f6"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Story Slate",
+        "canonical": "#44525c",
+        "tonalRamp": [
+          "#070c0f",
+          "#1f262c",
+          "#39444b",
+          "#56636d",
+          "#77858f",
+          "#9ba7b0",
+          "#c1cbd2",
+          "#e8f0f5"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Caption Slate",
+        "canonical": "#5b6770",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262b",
+          "#3b434a",
+          "#58636b",
+          "#79848d",
+          "#9da7ae",
+          "#c2cad1",
+          "#e9eff4"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Linen Rule",
+        "canonical": "#ddd6cb",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282520",
+          "#46413a",
+          "#666058",
+          "#878178",
+          "#a9a49c",
+          "#cdc8c2",
+          "#f1eee9"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Chip Edge",
+        "canonical": "#cfc7ba",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28241e",
+          "#464139",
+          "#676056",
+          "#888176",
+          "#aaa49b",
+          "#cdc8c0",
+          "#f2eee8"
+        ]
+      },
+      "field-border-strong": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#8a8173",
+        "tonalRamp": [
+          "#0e0b07",
+          "#29241d",
+          "#474137",
+          "#686054",
+          "#898174",
+          "#aba499",
+          "#cec8bf",
+          "#f2eee7"
+        ]
+      },
+      "on-dark-soft": {
+        "role": "neutral",
+        "displayName": "Mist on Ink",
+        "canonical": "#c9d7dd",
+        "tonalRamp": [
+          "#080c0e",
+          "#202629",
+          "#3b4447",
+          "#586368",
+          "#79858a",
+          "#9da7ab",
+          "#c2cbce",
+          "#e9f0f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single hero headline."
+      },
+      "headline-lg": {
+        "displayName": "Headline Large",
+        "purpose": "Headings of full-bleed path sections (Join, Give)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Headings of paper sections (season, community)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Timeline step titles."
+      },
+      "story": {
+        "displayName": "Story",
+        "purpose": "Hero story paragraph in Literata; max 40ch."
+      },
+      "story-sm": {
+        "displayName": "Story Small",
+        "purpose": "Section ledes in Literata; italic for the concert subtitle on ink."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, facts, input text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Field labels, nav links, footer text, notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section labels at the approved placements (Next concert, Join, Give, timeline months), colored by path."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Photo captions with photographer credit; fine print under forms."
+      }
+    },
+    "shadows": [
+      {
+        "name": "path-lift",
+        "value": "0 6px 16px -10px rgb(19 38 47 / 0.35)",
+        "purpose": "Path-row hover on fine pointers, with a 3px slide."
+      },
+      {
+        "name": "floating-panel",
+        "value": "0 12px 28px -12px rgb(19 38 47 / 0.35)",
+        "purpose": "Phone disclosure menu panel."
+      },
+      {
+        "name": "sticky-bar",
+        "value": "0 -8px 24px -12px rgb(19 38 47 / 0.5)",
+        "purpose": "Phone sticky ticket bar, cast upward."
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid var(--teal-deep); outline-offset: 3px; border-radius: 4px",
+      "onDark": "outline-color: var(--green)",
+      "fields": "outline-offset: 1px"
+    },
+    "motion": [
+      {
+        "name": "state-160",
+        "value": "160ms ease",
+        "purpose": "Button fills and path-row slide/shadow."
+      },
+      {
+        "name": "chip-140",
+        "value": "140ms ease",
+        "purpose": "Chip background, border and text color."
+      },
+      {
+        "name": "menu-icon-180",
+        "value": "180ms ease",
+        "purpose": "Three-bar menu icon morphing to an X."
+      },
+      {
+        "name": "press",
+        "value": "transform: translateY(1px)",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; animation: none; scroll-behavior: auto",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "gift-compact",
+        "value": "420px",
+        "purpose": "Gift chips go to three columns; card padding tightens."
+      },
+      {
+        "name": "phone",
+        "value": "720px",
+        "purpose": "Gutter 18px, section padding 56px, stripe 5px, concert bar stacks."
+      },
+      {
+        "name": "single-column",
+        "value": "860px",
+        "purpose": "One column, disclosure menu, vertical timeline, sticky ticket bar, short copy."
+      },
+      {
+        "name": "collage-compact",
+        "value": "1080px",
+        "purpose": "Hero collage heights reduce."
+      },
+      {
+        "name": "concert-row",
+        "value": "1100px",
+        "purpose": "Concert facts hold one unwrapped row."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Teal Button",
+      "kind": "button",
+      "refersTo": "button-teal",
+      "description": "Default action on paper: header Tickets, newsletter Sign up.",
+      "html": "<a class=\"ds-btn ds-btn-teal\" href=\"#\">Tickets</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5ch;min-height:44px;padding:0.7rem 1.25rem;border:0;border-radius:var(--r-control,10px);font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-size:0.9375rem;font-weight:700;text-decoration:none;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color 160ms ease,color 160ms ease}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:3px}.ds-btn-teal{background:var(--teal-deep,#1f6e80);color:#fff}.ds-btn-teal:hover{background:#185a69;color:#fff}"
+    },
+    {
+      "name": "Green Ticket Button on Ink",
+      "kind": "button",
+      "refersTo": "button-green",
+      "description": "Ticket and Get notified actions; only on ink bands.",
+      "html": "<div class=\"ds-ink\"><a class=\"ds-btn-green\" href=\"#\">Get tickets</a></div>",
+      "css": ".ds-ink{background:var(--ink,#13262f);padding:24px}.ds-btn-green{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;border-radius:var(--r-control,10px);background:var(--green,#8bbf42);color:var(--ink,#13262f);font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-size:1.0625rem;font-weight:800;text-decoration:none;transition:background-color 160ms ease}.ds-btn-green:hover{background:#9fd156}.ds-btn-green:active{transform:translateY(1px)}.ds-btn-green:focus-visible{outline:3px solid var(--green,#8bbf42);outline-offset:3px}"
+    },
+    {
+      "name": "Purple Submit Button",
+      "kind": "button",
+      "refersTo": "button-purple",
+      "description": "Sing path submit (audition request), full width in the form card.",
+      "html": "<button class=\"ds-btn-purple\" type=\"button\">Send to the Artistic Director</button>",
+      "css": ".ds-btn-purple{width:100%;min-height:44px;padding:16px;border:0;border-radius:var(--r-control,10px);background:var(--purple-deep,#6e2f84);color:#fff;font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-size:1.0625rem;font-weight:800;cursor:pointer;transition:background-color 160ms ease}.ds-btn-purple:hover{background:#5a2570}.ds-btn-purple:active{transform:translateY(1px)}.ds-btn-purple:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:3px}"
+    },
+    {
+      "name": "Ink Give Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Full-width giving action in the gift card.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Give on PayPal</a>",
+      "css": ".ds-btn-ink{display:flex;justify-content:center;align-items:center;min-height:44px;padding:17px;border-radius:var(--r-control,10px);background:var(--ink,#13262f);color:#fff;font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-size:1.125rem;font-weight:800;text-decoration:none;transition:background-color 160ms ease}.ds-btn-ink:hover{background:#22404e}.ds-btn-ink:active{transform:translateY(1px)}.ds-btn-ink:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:3px}"
+    },
+    {
+      "name": "Toggle Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Voice-part (pill, purple selected) and gift-amount (green selected) toggles using aria-pressed.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip--pill\" aria-pressed=\"false\">Soprano</button><button class=\"ds-chip ds-chip--pill\" aria-pressed=\"true\">Not sure</button><button class=\"ds-chip ds-chip--help\" aria-pressed=\"true\">$100</button><button class=\"ds-chip ds-chip--help\" aria-pressed=\"false\">$250</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{min-height:44px;padding:0.55rem 1rem;background:#fff;color:var(--text,#22303a);border:2px solid var(--field-border,#cfc7ba);border-radius:var(--r-control,10px);font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-size:1.0625rem;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}.ds-chip:hover{border-color:var(--text-muted,#5b6770)}.ds-chip:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:3px}.ds-chip--pill{border-radius:999px}.ds-chip--pill[aria-pressed=true]{background:var(--purple-deep,#6e2f84);border-color:var(--purple-deep,#6e2f84);color:#fff}.ds-chip--help[aria-pressed=true]{background:var(--green-deep,#4c6e1d);border-color:var(--green-deep,#4c6e1d);color:#fff}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labeled text input with the 3:1 field edge.",
+      "html": "<label class=\"ds-field\">Email<input type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-weight:600;font-size:0.9375rem;color:var(--text,#22303a)}.ds-field input{font:inherit;font-weight:400;font-size:1.0625rem;padding:12px 14px;min-height:48px;background:#fff;border:1.5px solid var(--field-border-strong,#8a8173);border-radius:var(--r-control,10px);color:inherit}.ds-field input::placeholder{color:var(--text-muted,#5b6770)}.ds-field input:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:1px}"
+    },
+    {
+      "name": "Path Rows",
+      "kind": "custom",
+      "refersTo": "path-row-hear",
+      "description": "Signature hero wayfinding: Hear, Sing, Help rows on their tints with deep-colored actions.",
+      "html": "<ul class=\"ds-paths\"><li><a class=\"ds-path ds-path--hear\" href=\"#\"><span>I'd like to hear a concert</span><span class=\"ds-act\">Tickets for Dec 12 &rarr;</span></a></li><li><a class=\"ds-path ds-path--sing\" href=\"#\"><span>I'd like to sing</span><span class=\"ds-act\">Audition in January &rarr;</span></a></li><li><a class=\"ds-path ds-path--help\" href=\"#\"><span>I'd like to help</span><span class=\"ds-act\">Give in two minutes &rarr;</span></a></li></ul>",
+      "css": ".ds-paths{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}.ds-path{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:18px 22px;border-radius:var(--r-row,14px);color:var(--ink,#13262f);font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-weight:700;font-size:1.125rem;text-decoration:none;transition:transform 160ms ease,box-shadow 160ms ease}@media (hover:hover) and (pointer:fine){.ds-path:hover{transform:translateX(3px);box-shadow:0 6px 16px -10px rgb(19 38 47 / 0.35)}}.ds-path:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:3px}.ds-act{text-align:right;flex:none}.ds-path--hear{background:var(--tint-hear,#e7f3f5)}.ds-path--hear .ds-act{color:var(--teal-deep,#1f6e80)}.ds-path--sing{background:var(--tint-sing,#f1eaf4)}.ds-path--sing .ds-act{color:var(--purple-deep,#6e2f84)}.ds-path--help{background:var(--tint-help,#f0f6e6)}.ds-path--help .ds-act{color:var(--green-deep,#4c6e1d)}"
+    },
+    {
+      "name": "Concert Bar",
+      "kind": "card",
+      "refersTo": "concert-bar",
+      "description": "Signature ink band with the next concert's facts and green ticket action.",
+      "html": "<section class=\"ds-concert\"><div><p class=\"ds-lbl\">Next concert</p><h2>Holiday Concert</h2><p class=\"ds-sub\">Carols and sacred classics</p></div><div><p class=\"ds-strong\">Saturday, December 12</p><p class=\"ds-soft\">7:30 pm</p></div><a class=\"ds-cbtn\" href=\"#\">Get tickets</a></section>",
+      "css": ".ds-concert{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:36px 32px;background:var(--ink,#13262f);color:#fff;font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif}.ds-concert p,.ds-concert h2{margin:0}.ds-lbl{font-size:0.8125rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--green,#8bbf42)}.ds-concert h2{font-size:2.125rem;font-weight:800;letter-spacing:-0.01em;line-height:1.15}.ds-sub{font-family:'Literata Variable','Literata',Georgia,serif;font-style:italic;color:var(--on-dark-soft,#c9d7dd)}.ds-strong{font-weight:700}.ds-soft{color:var(--on-dark-soft,#c9d7dd)}.ds-cbtn{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;border-radius:var(--r-control,10px);background:var(--green,#8bbf42);color:var(--ink,#13262f);font-weight:800;text-decoration:none;transition:background-color 160ms ease}.ds-cbtn:hover{background:#9fd156}.ds-cbtn:focus-visible{outline:3px solid var(--green,#8bbf42);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-teal",
+      "description": "Desktop header: four text links and the teal Tickets button.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Concerts</a><a href=\"#\">Join the chorus</a><a href=\"#\">Our story</a><a href=\"#\">Give</a><a class=\"ds-nav-cta\" href=\"#\">Tickets</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;font-family:'Figtree Variable', 'Figtree', system-ui, sans-serif;font-size:0.9375rem}.ds-nav a:not(.ds-nav-cta){display:inline-flex;align-items:center;min-height:44px;color:var(--text,#22303a);font-weight:600;text-decoration:none}.ds-nav a:not(.ds-nav-cta):hover{color:var(--purple-deep,#6e2f84);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.18em}.ds-nav a:focus-visible{outline:3px solid var(--teal-deep,#1f6e80);outline-offset:3px;border-radius:4px}.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0.7rem 20px;border-radius:var(--r-control,10px);background:var(--teal-deep,#1f6e80);color:#fff;font-weight:700;text-decoration:none;transition:background-color 160ms ease}.ds-nav-cta:hover{background:#185a69}"
+    },
+    {
+      "name": "Logo Stripe",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The four-color stripe above the header; the system's only ornament.",
+      "html": "<div class=\"ds-stripe\" aria-hidden=\"true\"><span></span><span></span><span></span><span></span></div>",
+      "css": ".ds-stripe{display:flex;height:6px}.ds-stripe span{flex:1}.ds-stripe span:nth-child(1){background:var(--purple,#844198)}.ds-stripe span:nth-child(2){background:var(--pink,#ce306c)}.ds-stripe span:nth-child(3){background:var(--teal,#3197ad)}.ds-stripe span:nth-child(4){background:var(--green,#8bbf42)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Neighbors, Not an Institution",
+    "overview": "The site reads like a warm, well-printed community notice rather than an arts-organization template. Pages sit on warm paper, headlines are heavy and plain-spoken, and the chorus appears as real people in documentary photographs. Story paragraphs switch to a bookish serif so the voice sounds like a neighbor talking; everything functional (navigation, buttons, facts, forms) stays in one friendly sans.\n\nWayfinding is the organizing idea. Every visitor has three possible next steps, and each owns a color that is used the same way everywhere: Hear is teal, Sing is purple, Help is green. A path's deep shade carries its text and selected states; its pale tint carries its grounds. Dark ink bands are reserved for concert facts, so the thing most visitors came for is always the heaviest block on the page. Density is generous: large body text, wide section spacing, 44px minimum targets throughout, because the audience skews older and phones are first-class.\n\nOrnament is almost absent. The single decorative device is a thin four-color stripe drawn from the four figures in the logo. Depth is flat paper; shadows appear only on things that float.",
+    "keyCharacteristics": [
+      "Warm paper ground, ink headlines in Figtree 800 with tight negative tracking.",
+      "Literata for story paragraphs only; Figtree for everything else.",
+      "Three path colors (teal, purple, green), each with a deep text shade and a pale ground tint.",
+      "Ink bands for concert information; green ticket buttons live on ink.",
+      "Rounded but not soft: 10px controls, 14px rows, 20px photos and cards.",
+      "The four-color logo stripe is the only ornament."
+    ],
+    "rules": [
+      {
+        "name": "The Three Paths Rule",
+        "body": "Hear is teal, Sing is purple, Help is green, on every surface. A path's deep shade carries its text, labels, and selected state; its tint carries its ground. Never borrow another path's color for a path's action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deep-for-Text Rule",
+        "body": "The raw brand hues (teal, purple, pink, green) never carry text on paper. Text and selected fills on light grounds use the deep shades; raw green appears as a fill or label only on ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Edge Rule",
+        "body": "Text inputs take the strong 3:1 field edge; chips keep the lighter chip edge because their 2px border and bold label already mark them as controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Story Voice Rule",
+        "body": "Literata appears only in story paragraphs: the hero story, section ledes, and the concert subtitle. Never in headings, buttons, labels, facts, or forms.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heavy Headline Rule",
+        "body": "Every h1 and h2 is Figtree 800 in ink (white on ink bands), balanced, with negative tracking between -0.01em and -0.025em. No light or regular-weight headlines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Path Label Rule",
+        "body": "The small uppercase label (13px, 700, 0.12em) names a path section or the concert bar and takes that section's deep path color (logo green on ink). It sits only where the approved design places it: Next concert, Join the chorus, Give, and the timeline months in text-muted. Sections without one in the approved design (hero, community, season) do not get one.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Surfaces are flat at rest. A shadow means the element floats (menu, sticky bar) or is answering a precise pointer (path rows). Never put a shadow on a card, photo, or section.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Ornament Rule",
+        "body": "The four-color stripe (purple, pink, teal, green in equal segments, 6px tall, 5px on phones) above the header is the only decorative device. No background patterns, flourishes, icons-as-decoration, or extra color bars.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put every page on warm paper (paper) and set headlines in Figtree 800 ink.",
+      "Do color-code by path everywhere: teal for Hear, purple for Sing, green for Help, deep shade for text and selected states, tint for grounds.",
+      "Do keep raw logo green for buttons and labels on ink; use green-deep on light grounds.",
+      "Do keep interactive targets at 44px minimum (48px for inputs and phone menu rows).",
+      "Do use the strong field edge on text inputs and the lighter chip edge on chips.",
+      "Do credit the photographer in a caption wherever a photo appears.",
+      "Do use the official horizontal logo on light backgrounds only."
+    ],
+    "donts": [
+      "Don't set Literata on headings, buttons, labels, or forms; it is for story paragraphs only.",
+      "Don't put text on photos, or set text in the raw brand hues on light grounds; the one raw-hue fill that carries text is logo green with ink text, on ink bands.",
+      "Don't add ornament beyond the four-color logo stripe.",
+      "Don't shadow cards, photos, or sections; shadows are for floating elements and fine-pointer hover only.",
+      "Don't add uppercase section labels beyond the placements in the approved design.",
+      "Don't use pink for a path, a control, or text."
+    ]
+  }
+}

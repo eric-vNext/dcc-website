@@ -1,0 +1,113 @@
+---
+import { site } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const to = site.email.director;
+const subject = 'Audition request';
+// With JavaScript off the form still works: it posts to the endpoint, or opens a mail message.
+const action = endpoint || `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+const parts = ['Soprano', 'Alto', 'Tenor', 'Bass', 'Not sure'];
+---
+<form
+  class="audition"
+  action={action}
+  method="post"
+  enctype={endpoint ? 'multipart/form-data' : 'text/plain'}
+  data-audition
+  data-endpoint={endpoint}
+  data-to={to}
+  data-subject={subject}
+>
+  <input type="hidden" name="_subject" value={subject} />
+  <label class="field">Your name<input type="text" name="name" autocomplete="name" required /></label>
+  <label class="field">Email<input type="email" name="email" autocomplete="email" required /></label>
+
+  <fieldset class="voice">
+    <legend>Voice part, if you know it</legend>
+    <!-- Without JavaScript: radio buttons. With it: toggle chips (aria-pressed). -->
+    <div class="voice-radios" data-voice-radios>
+      {parts.map((p) => (
+        <label class="radio"><input type="radio" name="voice" value={p} checked={p === 'Not sure'} /> {p}</label>
+      ))}
+    </div>
+    <div class="voice-chips" data-voice-chips hidden>
+      {parts.map((p) => (
+        <button type="button" class="chip chip--pill" aria-pressed={p === 'Not sure' ? 'true' : 'false'} data-voice={p}>{p}</button>
+      ))}
+    </div>
+  </fieldset>
+
+  <label class="field">Anything we should know? <span class="hint">Optional</span><textarea name="note" rows="3"></textarea></label>
+  <button type="submit" class="btn btn-purple submit">Send to the Artistic Director</button>
+  <p class="fine">Sent straight to {to}.</p>
+  <p class="status" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-audition]');
+  if (form) {
+    const radios = form.querySelector<HTMLElement>('[data-voice-radios]')!;
+    const chips = form.querySelector<HTMLElement>('[data-voice-chips]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const chipButtons = [...chips.querySelectorAll<HTMLButtonElement>('[data-voice]')];
+    radios.hidden = true;
+    chips.hidden = false;
+    let voice = 'Not sure';
+    chipButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        voice = b.dataset.voice!;
+        chipButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const r = radios.querySelector<HTMLInputElement>(`input[value="${voice}"]`);
+        if (r) r.checked = true;
+      }),
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      data.set('voice', voice);
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          status.textContent = 'Thank you. Our Artistic Director will write back to set up a time.';
+        } catch {
+          status.textContent = `That didn't go through. Please email ${form.dataset.to} instead.`;
+        }
+        return;
+      }
+      const body = [
+        `Name: ${data.get('name')}`,
+        `Email: ${data.get('email')}`,
+        `Voice part: ${voice}`,
+        '',
+        String(data.get('note') || ''),
+      ].join('\n');
+      const href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject || '')}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with your request filled in. Press send there to finish.';
+      window.location.href = href;
+    });
+  }
+</script>
+
+<style>
+  .audition {
+    background: var(--white); border-radius: var(--r-card); padding: 32px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .voice { border: 0; padding: 0; }
+  legend { font-weight: 600; font-size: var(--small); margin-bottom: 8px; padding: 0; }
+  .voice-chips, .voice-radios { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip[aria-pressed='true'] { background: var(--purple-deep); border-color: var(--purple-deep); color: var(--white); }
+  .radio { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 2px solid var(--field-border); border-radius: 999px; font-weight: 700; }
+  .radio input { width: 18px; height: 18px; accent-color: var(--purple-deep); }
+  .submit { padding: 16px; font-size: var(--body); }
+  .fine { font-size: var(--label); color: var(--text-muted); text-align: center; }
+  .status:empty { display: none; }
+  .status { font-size: var(--small); font-weight: 600; color: var(--purple-deep); text-align: center; }
+  @media (max-width: 720px) { .audition { padding: 22px 18px; } }
+</style>

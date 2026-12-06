@@ -1,0 +1,77 @@
+---
+import { site } from '../data/site';
+import { givingLevels, formatAmount } from '../data/giving';
+
+const initial = givingLevels.find((l) => 'default' in l && l.default) ?? givingLevels[1];
+const acceptsAmount = site.giving.paypalAcceptsAmount;
+const buttonLabel = (n: number) => (acceptsAmount ? `Give ${formatAmount(n)}` : 'Give on PayPal');
+---
+<div class="gift" data-gift data-accepts-amount={String(acceptsAmount)}>
+  <p class="choose" id="gift-choose">Choose an amount</p>
+  <div class="amounts" role="group" aria-labelledby="gift-choose">
+    {givingLevels.map((l) => (
+      <button
+        type="button"
+        class="chip"
+        aria-pressed={l.amount === initial.amount ? 'true' : 'false'}
+        data-amount={l.amount}
+        data-level={l.name}
+        data-range={l.range}
+      >{formatAmount(l.amount)}</button>
+    ))}
+  </div>
+  <p class="level" aria-live="polite">
+    <span>
+      {!acceptsAmount && <><span data-gift-amount>{formatAmount(initial.amount)}</span> lists you as a </>}
+      {acceptsAmount && <>You'll be listed as a </>}
+      <strong data-gift-level>{initial.name}</strong>
+    </span>
+    <span class="range" data-gift-range>{initial.range}</span>
+  </p>
+  <a class="btn btn-ink give-btn" href={site.giving.paypalUrl} rel="noopener" target="_blank" data-gift-button>
+    <span data-gift-label>{buttonLabel(initial.amount)}</span><span class="sr-only"> (opens PayPal in a new tab)</span>
+  </a>
+  <p class="fine">{acceptsAmount ? 'Secure online checkout.' : 'Secure checkout on PayPal. Enter your chosen amount there.'}</p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gift]');
+  if (root) {
+    const accepts = root.dataset.acceptsAmount === 'true';
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-amount]')];
+    const level = root.querySelector('[data-gift-level]')!;
+    const range = root.querySelector('[data-gift-range]')!;
+    const amount = root.querySelector('[data-gift-amount]');
+    const label = root.querySelector('[data-gift-label]')!;
+    const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+        const n = Number(c.dataset.amount);
+        level.textContent = c.dataset.level!;
+        range.textContent = c.dataset.range!;
+        if (amount) amount.textContent = fmt(n);
+        if (accepts) label.textContent = `Give ${fmt(n)}`;
+      }),
+    );
+  }
+</script>
+
+<style>
+  .gift { background: var(--white); border-radius: var(--r-card); padding: 32px; }
+  .choose { font-weight: 700; margin-bottom: 12px; }
+  .amounts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .amounts .chip { padding-inline: 4px; }
+  .chip[aria-pressed='true'] { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
+  .level {
+    margin: 18px 0; padding: 16px 18px; border-radius: 12px; background: var(--tint-help);
+    display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .range { font-size: 14px; color: var(--green-deep); font-weight: 600; }
+  .give-btn { width: 100%; padding: 17px; font-size: 1.125rem; }
+  .fine { margin-top: 12px; font-size: var(--label); color: var(--text-muted); text-align: center; }
+  @media (max-width: 420px) {
+    .gift { padding: 22px 18px; }
+    .amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/dcc-logo-horizontal.png';
+import NewsletterForm from './NewsletterForm.astro';
+import { site } from '../data/site';
+---
+<footer class="site-footer wrap" id="contact">
+  <div class="id">
+    <Image src={logo} alt="Delaware Community Chorus" height={42} densities={[1, 2]} />
+    <p>{site.tagline}</p>
+  </div>
+  <NewsletterForm />
+  <div class="meta">
+    <span>{site.rehearsal.place}, {site.rehearsal.address}, {site.rehearsal.city}</span>
+    <span>{site.mail.short}</span>
+    <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+    <a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a>
+    <a href={site.social.youtube} rel="noopener" target="_blank">YouTube</a>
+    <span>{site.photoCredit}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between;
+    padding-top: 56px; padding-bottom: 36px; font-size: var(--small); color: var(--text-soft);
+  }
+  .id { flex: 1 1 300px; }
+  .id :global(img) { height: 42px; width: auto; }
+  .id p { margin-top: 14px; }
+  .meta {
+    flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px 32px;
+    border-top: 1px solid var(--rule); padding-top: 18px; font-size: var(--label);
+  }
+  .meta > * { display: inline-flex; align-items: center; min-height: 32px; }
+  .meta a { min-height: 44px; }
+  @media (max-width: 860px) {
+    /* room for the sticky ticket bar */
+    .site-footer { padding-bottom: calc(36px + 96px); }
+    .meta { flex-direction: column; gap: 0; }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import ColorStripe from '../components/ColorStripe.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import NextConcertBar from '../components/NextConcertBar.astro';
+import SeasonTimeline from '../components/SeasonTimeline.astro';
+import JoinSection from '../components/JoinSection.astro';
+import Community from '../components/Community.astro';
+import GiveSection from '../components/GiveSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileTicketBar from '../components/MobileTicketBar.astro';
+import { featuredConcert } from '../lib/concerts';
+
+const featured = await featuredConcert();
+const ticketsHref = featured?.mode === 'tickets' ? '#concert' : (featured?.notifyHref ?? '#newsletter');
+const ticketsLabel = featured?.mode === 'tickets' ? 'Tickets' : 'Get notified';
+---
+<Base>
+  <ColorStripe />
+  <SiteHeader ticketsHref={ticketsHref} ticketsLabel={ticketsLabel} />
+  <main id="main">
+    <Hero featured={featured} />
+    <NextConcertBar featured={featured} />
+    <SeasonTimeline />
+    <JoinSection />
+    <Community />
+    <GiveSection />
+  </main>
+  <SiteFooter />
+  <MobileTicketBar featured={featured} />
+</Base>

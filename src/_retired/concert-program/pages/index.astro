@@ -1,0 +1,387 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { seasonConcerts, coverCandidates, endOf, fmt, timesLine, money, monthLabel, expectedUntil, kernDisplay, type Concert } from '../lib/concerts';
+import logo from '../assets/brand/dcc-logo.png';
+import mark from '../assets/brand/dcc-mark.png';
+import chorusPhoto from '../assets/photos/chorus-in-concert.jpg';
+import audiencePhoto from '../assets/photos/audience-may-2023.jpg';
+
+const all = await seasonConcerts();
+const buildNow = Date.now();
+// Every dated concert gets a cover; the visitor's clock picks which one shows.
+const dated = all.filter((c) => c.data.performances.length > 0);
+const covers = coverCandidates(all, buildNow);
+const firstLive = dated.findIndex((c) => endOf(c) > buildNow);
+// Announced but undated ("Spring Concert, May 2027") covers the gap until it is dated.
+const comings = all.filter((c) => c.data.performances.length === 0 && c.data.expectedMonth);
+const firstComing = comings.findIndex((c) => expectedUntil(c.data.expectedMonth) > buildNow);
+const newsletterHref = site.newsletterUrl || `mailto:${site.email.general}?subject=Please%20add%20me%20to%20the%20mailing%20list`;
+// Until a Constant Contact form link exists, the buttons say plainly that they open an email.
+const newsletterLabel = site.newsletterUrl ? 'Join the mailing list' : 'Email us to join the list';
+
+// "This Season" follows the season of the next concert, else the latest season on file.
+const currentSeason = covers[0]?.data.season ?? comings[firstComing]?.data.season ?? all.at(-1)?.data.season ?? '';
+const season = all.filter((c) => c.data.season === currentSeason);
+
+const slotName = { winter: 'Winter', spring: 'Spring', special: 'Special concert' } as const;
+const periodOf = (d: Date) => {
+  const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: site.timeZone, hour: 'numeric', hour12: false }).format(d));
+  return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening';
+};
+
+function initialState(c: Concert) {
+  const salesEnd = c.data.tickets.onlineSalesEnd?.getTime();
+  if (c.data.status !== 'scheduled') return c.data.status;
+  if (!c.data.tickets.eventbriteUrl || (salesEnd && buildNow >= salesEnd)) return 'door';
+  return 'onsale';
+}
+const t = (c: Concert) => c.data.tickets;
+const admission = (covers[0] ?? season.find((c) => c.data.performances.length) ?? all[0])?.data.tickets ?? { adult: 20, student: 5, childrenFreeUnder: 5 };
+const nav = [
+  { href: '#season', label: 'Concerts' },
+  { href: '#sing', label: 'Sing with us' },
+  { href: '#support', label: 'Support' },
+  { href: '#contact', label: 'Contact' },
+];
+const year = new Date(buildNow).getFullYear();
+---
+<Base>
+  <main id="main" class="program">
+    <!-- Front spread: cover + first inside page -->
+    <div class="spread spread--front">
+      <section class="page cover-page" aria-label="Next concert">
+        <header class="masthead">
+          <a class="masthead-logo" href="/">
+            <Image src={logo} alt={`${site.name}, established ${site.founded}`} width={548} densities={[1, 2]} loading="eager" />
+          </a>
+          <p class="masthead-tag">{site.tagline}</p>
+          <nav aria-label="Main">
+            <ul>
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+        </header>
+        <div class="spine" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+        {dated.map((c, i) => (
+          <article
+            class="cover"
+            data-cover
+            data-id={c.id}
+            data-stock={c.data.cover}
+            data-end={endOf(c)}
+            data-sales-end={t(c).onlineSalesEnd?.getTime() ?? ''}
+            data-has-online={t(c).eventbriteUrl ? 'true' : 'false'}
+            data-status={c.data.status}
+            data-day={fmt.dayKey(c.data.performances[0])}
+            data-state={initialState(c)}
+            hidden={i !== firstLive}
+          >
+          <div class="cover-inner">
+            <h1 class="cover-title" set:html={kernDisplay(c.data.title)} />
+            {(c.data.subtitle || c.data.description) && (
+              <p class="cover-sub">
+                {c.data.subtitle && <span class="cover-kind">{c.data.subtitle}</span>}
+                {c.data.description && <span>{c.data.description}</span>}
+              </p>
+            )}
+            <p class="cover-when">
+              <span class="when-today">Today, </span>
+              <span class="when-date">{fmt.weekdayDate(c.data.performances[0])}</span>
+            </p>
+
+            <ol class="cover-times" aria-label="Performances">
+              {c.data.performances.map((p) => (
+                <li data-start={p.getTime()} data-end={p.getTime() + c.data.durationMinutes * 60_000}>
+                  <span class="time">{fmt.time(p)}</span>
+                  <span class="period">{periodOf(p)}</span>
+                  <span class="flag flag-next">Next</span>
+                  <span class="flag flag-now">Now performing</span>
+                </li>
+              ))}
+            </ol>
+
+            {c.data.venue && (
+              <p class="cover-venue">
+                <span class="venue-name">{c.data.venue.name}</span>
+                <span class="venue-address">{c.data.venue.address}</span>
+              </p>
+            )}
+
+            <dl class="cover-prices">
+              <div><dt>Adults</dt><dd>{money(t(c).adult)}</dd></div>
+              <div><dt>Students</dt><dd>{money(t(c).student)}</dd></div>
+              <div><dt>Under {t(c).childrenFreeUnder}</dt><dd>Free</dd></div>
+            </dl>
+
+            <div class="cover-actions">
+              <div class="state state-onsale">
+                <div class="buttons">
+                  {t(c).eventbriteUrl && (
+                    <a class="btn btn-ticket" href={t(c).eventbriteUrl} rel="noopener" target="_blank">
+                      Get tickets<span class="sr-only"> on Eventbrite (opens in a new tab)</span>
+                    </a>
+                  )}
+                  {c.data.venue && <a class="btn btn-quiet" href={c.data.venue.mapUrl} rel="noopener" target="_blank">Directions<span class="sr-only"> (opens map)</span></a>}
+                </div>
+                <p class="cover-note">Also sold by any chorus member and at the door. Student tickets are sold at the door and by chorus members.</p>
+              </div>
+              <div class="state state-door">
+                <p class="door-line"><strong>Tickets at the door.</strong> <span class="door-more">Online sales have closed.</span></p>
+                <div class="buttons">
+                  {c.data.venue && <a class="btn btn-ticket" href={c.data.venue.mapUrl} rel="noopener" target="_blank">Get directions<span class="sr-only"> (opens map)</span></a>}
+                </div>
+              </div>
+              <div class="state state-soldout">
+                <p class="door-line"><strong>Sold out.</strong> {c.data.statusNote ?? 'Thank you. Every seat is spoken for.'}</p>
+              </div>
+              <div class="state state-cancelled state-postponed">
+                <p class="door-line"><strong>{c.data.status === 'postponed' ? 'Postponed.' : 'Cancelled.'}</strong> {c.data.statusNote ?? `Write to ${site.email.general} with any questions.`}</p>
+              </div>
+            </div>
+          </div>
+          </article>
+        ))}
+
+        {comings.map((c, i) => (
+          <article class="cover" data-cover data-coming data-until={expectedUntil(c.data.expectedMonth)} data-stock={c.data.cover} hidden={firstLive !== -1 || i !== firstComing}>
+          <div class="cover-inner">
+            <h1 class="cover-title" set:html={kernDisplay(c.data.title)} />
+            {c.data.description && <p class="cover-sub"><span>{c.data.description}</span></p>}
+            <p class="cover-when"><span class="when-date">Coming in {monthLabel(c.data.expectedMonth)}</span></p>
+            <p class="cover-venue"><span class="venue-address">Date, venue and program will be announced here.</span></p>
+            <div class="cover-actions">
+              <div class="buttons">
+                <a class="btn btn-ticket" href={newsletterHref}>{newsletterLabel}</a>
+                <a class="btn btn-quiet" href={site.social.youtube} rel="noopener" target="_blank">Watch past concerts<span class="sr-only"> on YouTube (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </div>
+          </article>
+        ))}
+
+        <article class="cover" data-cover data-offseason data-stock="purple" hidden={firstLive !== -1 || firstComing !== -1}>
+          <div class="cover-inner">
+          <h1 class="cover-title cover-title--offseason">Sing with us</h1>
+          <p class="cover-when"><span class="when-date">Auditions for next season</span></p>
+          <p class="cover-sub"><span>Rehearsals resume after Labor Day, {site.rehearsal.day} {site.rehearsal.time} at {site.rehearsal.place}. Membership is by audition.</span></p>
+          <div class="cover-actions">
+            <div class="buttons">
+              <a class="btn btn-ticket" href={`mailto:${site.email.director}?subject=Audition%20for%20the%20Delaware%20Community%20Chorus`}>Ask about an audition</a>
+              <a class="btn btn-quiet" href="#sing">About the chorus</a>
+            </div>
+            <p class="cover-note">Our next concert will be announced here. Questions: <a href={`mailto:${site.email.general}`}>{site.email.general}</a></p>
+          </div>
+        </div>
+          </article>
+      </section>
+
+      <section class="page inside" id="season" aria-labelledby="season-title">
+        <div class="running-head" aria-hidden="true"><span>{site.name}</span><span>Season {currentSeason}</span></div>
+        <h2 id="season-title" class="page-title">This Season</h2>
+
+        <ol class="season-list">
+          {season.map((c) => {
+            const over = c.data.performances.length > 0 && endOf(c) <= buildNow;
+            return (
+              <li class="season-item" data-id={c.id} data-end={c.data.performances.length ? endOf(c) : ''} data-over={over ? 'true' : 'false'}>
+                <h3 class="season-title" set:html={kernDisplay(c.data.title)} />
+                <p class="season-sub">{[slotName[c.data.slot], c.data.subtitle].filter(Boolean).join(' · ')}<span class="season-past"> · Performed</span></p>
+                {c.data.performances.length > 0 ? (
+                  <p class="season-when">
+                    <span>{fmt.weekdayDate(c.data.performances[0])}, {timesLine(c.data.performances)}</span>
+                    {c.data.venue && <span>{c.data.venue.name}</span>}
+                  </p>
+                ) : (
+                  <p class="season-when"><span>{monthLabel(c.data.expectedMonth)}</span><span>Date, venue and program to be announced</span></p>
+                )}
+                {c.data.description && <p class="season-desc">{c.data.description}</p>}
+                {c.data.performances.length > 0 && (
+                <section class="program-list" aria-label={`Program for ${c.data.title}`}>
+                  {c.data.guests.length > 0 && (
+                    <dl class="leaders leaders--credits guests">
+                      {c.data.guests.map((g) => <div><dt>{g.name}</dt><dd>{g.role ?? 'Guest artist'}</dd></div>)}
+                    </dl>
+                  )}
+                  {c.data.repertoire.length > 0 ? (
+                    <dl class="leaders repertoire">
+                      {c.data.repertoire.map((w) => <div><dt class="work">{w.title}</dt><dd>{w.composer ?? 'Traditional'}</dd></div>)}
+                    </dl>
+                  ) : (
+                    <p class="program-tba">Program to be announced</p>
+                  )}
+                </section>
+                )}
+                {c.data.poster && (
+                  <figure class="season-poster">
+                    <Image src={c.data.poster} alt={c.data.posterAlt ?? `Poster for ${c.data.title}`} widths={[480, 720, 1080]} sizes="(min-width: 900px) 40vw, 92vw" />
+                  </figure>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        <section class="admission" aria-labelledby="admission-title">
+          <h3 id="admission-title" class="rule-head">Admission</h3>
+          <dl class="leaders">
+            <div><dt>Adults</dt><dd>{money(admission.adult)}</dd></div>
+            <div><dt>Students</dt><dd>{money(admission.student)}</dd></div>
+            <div><dt>Children under {admission.childrenFreeUnder}</dt><dd>Free</dd></div>
+          </dl>
+          <p class="fine">Tickets are sold online through Eventbrite, by any chorus member, and at the door. Student tickets are sold at the door and by chorus members.</p>
+        </section>
+
+        <p class="folio" aria-hidden="true">1</p>
+      </section>
+    </div>
+
+    <!-- Second spread -->
+    <div class="spread">
+      <section class="page inside" id="sing" aria-labelledby="sing-title">
+        <div class="running-head" aria-hidden="true"><span>{site.name}</span><span>About the Chorus</span></div>
+        <h2 id="sing-title" class="page-title">Sing with us</h2>
+        <figure class="plate">
+          <Image src={chorusPhoto} alt="The chorus in black concert dress, holding music folders, sings behind a grand piano while the conductor leads from a podium in the foreground." widths={[600, 900, 1300]} sizes="(min-width: 900px) 42vw, 92vw" />
+          <figcaption>The Delaware Community Chorus in concert.</figcaption>
+        </figure>
+        <p class="lede">We are singers from Delaware, Ohio and the surrounding communities. Under Artistic Director Joshua Brodbeck we give two showcase concerts each season: a December concert of seasonal and sacred music, and a spring concert that ranges from classical to contemporary.</p>
+
+        <h3 class="rule-head">Rehearsals</h3>
+        <dl class="facts">
+          <div><dt>Chorus</dt><dd>{site.rehearsal.day}, {site.rehearsal.time}</dd></div>
+          <div><dt>Where</dt><dd>{site.rehearsal.place}, {site.rehearsal.address}</dd></div>
+          <div><dt>Season</dt><dd>{site.rehearsal.season}</dd></div>
+        </dl>
+        <p>Membership is by audition. To arrange one, or to visit a rehearsal first, write to our Artistic Director.</p>
+        <p class="actions-row"><a class="btn btn-ink" href={`mailto:${site.email.director}?subject=Singing%20with%20the%20Delaware%20Community%20Chorus`}>Email the Artistic Director</a></p>
+
+        <h3 class="rule-head">Music staff</h3>
+        <dl class="leaders leaders--credits">
+          {site.people.map((p) => <div><dt>{p.name}</dt><dd>{p.role}</dd></div>)}
+        </dl>
+        <p class="folio" aria-hidden="true">2</p>
+      </section>
+
+      <section class="page inside" id="support" aria-labelledby="support-title">
+        <div class="running-head" aria-hidden="true"><span>{site.name}</span><span>Friends of the Chorus</span></div>
+        <h2 id="support-title" class="page-title">Friends of the Chorus</h2>
+        <p class="lede">The Delaware Community Chorus is a 501(c)(3) nonprofit, supported by local businesses and generous individuals. Your gift helps bring choral music to Delaware and the surrounding communities.</p>
+
+        <div class="give">
+          <div class="give-way">
+            <h3 class="rule-head">Give online</h3>
+            <p>A secure donation through PayPal.</p>
+            <p class="actions-row"><a class="btn btn-ink" href={site.donate.paypalUrl} rel="noopener" target="_blank">Donate with PayPal<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+          <div class="give-way">
+            <h3 class="rule-head">Give by mail</h3>
+            <p>Checks payable to the Delaware Community Chorus:</p>
+            <address>{site.mail.map((l) => <span>{l}</span>)}</address>
+          </div>
+        </div>
+
+        <figure class="plate plate--after">
+          <Image src={audiencePhoto} alt="Seen from the balcony, a full sanctuary of concertgoers, many holding printed programs, faces the chorus and a brass ensemble on a blue-carpeted stage." widths={[600, 900, 1300]} sizes="(min-width: 900px) 42vw, 92vw" />
+          <figcaption>Our audience at the May 2023 concert.</figcaption>
+        </figure>
+
+        <h3 class="rule-head">Concert news by email</h3>
+        <p>{site.newsletterUrl ? 'Concert announcements by email. Every email has a link to unsubscribe.' : 'Concert announcements by email. Write to us and we will add you to the list.'}</p>
+        <p class="actions-row">
+          {site.newsletterUrl
+            ? <a class="btn btn-ink" href={site.newsletterUrl} rel="noopener" target="_blank">Join the mailing list<span class="sr-only"> (opens in a new tab)</span></a>
+            : <a class="btn btn-ink" href={newsletterHref}>{newsletterLabel}</a>}
+        </p>
+        <p class="folio" aria-hidden="true">3</p>
+      </section>
+    </div>
+
+    <!-- Back cover -->
+    <footer class="back-cover" id="contact" data-stock="navy" aria-labelledby="contact-title">
+      <div class="spine" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="back-inner">
+        <div class="back-id">
+          <Image src={mark} alt="" width={72} densities={[1, 2]} />
+          <div>
+            <h2 id="contact-title" class="back-name">{site.name}</h2>
+            <p class="back-tag">{site.tagline}</p>
+          </div>
+        </div>
+        <div class="back-cols">
+          <div>
+            <h3>Write to us</h3>
+            <p><a href={`mailto:${site.email.general}`}>questions<wbr />@delawarechorus.com</a><br />General questions</p>
+            <p><a href={`mailto:${site.email.director}`}>director<wbr />@delawarechorus.com</a><br />Auditions and the Artistic Director</p>
+          </div>
+          <div>
+            <h3>Mail</h3>
+            <address>{site.mail.map((l) => <span>{l}</span>)}</address>
+          </div>
+          <div>
+            <h3>Rehearsals</h3>
+            <p>{site.rehearsal.day}, {site.rehearsal.time}<br />{site.rehearsal.place}<br />{site.rehearsal.address}</p>
+          </div>
+          <div>
+            <h3>Watch and follow</h3>
+            <ul class="plain">
+              <li><a href={site.social.youtube} rel="noopener" target="_blank">Concert recordings on YouTube</a></li>
+              <li><a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="small-print">{site.equalOpportunity} A 501(c)(3) nonprofit organization. © {year} {site.name}.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script is:inline>
+    // Dates decide the cover: the first concert not yet over, else the off-season cover.
+    (function () {
+      // ?now=2026-12-05T16:00-05:00 previews the page at another moment.
+      var q = new URLSearchParams(location.search).get('now');
+      var now = q && !isNaN(Date.parse(q)) ? Date.parse(q) : Date.now();
+      var tz = 'America/New_York';
+      var today = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(now));
+      var covers = Array.prototype.slice.call(document.querySelectorAll('[data-cover]:not([data-offseason]):not([data-coming])'));
+      var comings = Array.prototype.slice.call(document.querySelectorAll('[data-coming]'));
+      var chosen = null;
+      covers.forEach(function (c) {
+        var live = Number(c.dataset.end) > now;
+        if (live && !chosen) chosen = c;
+        c.hidden = true;
+      });
+      var off = document.querySelector('[data-offseason]');
+      var coming = null;
+      comings.forEach(function (c) {
+        if (!chosen && !coming && Number(c.dataset.until) > now) coming = c;
+        c.hidden = true;
+      });
+      off.hidden = true;
+      document.querySelectorAll('.season-item[data-end]').forEach(function (it) {
+        if (it.dataset.end) it.dataset.over = Number(it.dataset.end) <= now ? 'true' : 'false';
+      });
+      if (!chosen) { (coming || off).hidden = false; return; }
+      chosen.hidden = false;
+      var status = chosen.dataset.status;
+      var salesEnd = Number(chosen.dataset.salesEnd) || 0;
+      var state = status !== 'scheduled' ? status
+        : (chosen.dataset.hasOnline !== 'true' || (salesEnd && now >= salesEnd)) ? 'door' : 'onsale';
+      chosen.dataset.state = state;
+      var onCover = document.querySelector('.season-item[data-id="' + chosen.dataset.id + '"]');
+      if (onCover) onCover.dataset.onCover = 'true';
+      chosen.dataset.today = chosen.dataset.day === today ? 'true' : 'false';
+      var nextMarked = false;
+      chosen.querySelectorAll('[data-start]').forEach(function (li) {
+        var s = Number(li.dataset.start), e = Number(li.dataset.end);
+        li.classList.toggle('is-past', e <= now);
+        li.classList.toggle('is-now', s <= now && now < e);
+        var isNext = !nextMarked && s > now;
+        li.classList.toggle('is-next', isNext && chosen.dataset.today === 'true');
+        if (isNext) nextMarked = true;
+      });
+    })();
+  </script>
+</Base>

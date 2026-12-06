@@ -1,0 +1,42 @@
+---
+import { seasonSteps } from '../data/season';
+---
+<section class="season wrap" aria-labelledby="season-title">
+  <h2 id="season-title">A season with the chorus</h2>
+  <p class="story intro">Thirty-some Monday nights, two concerts, and a lot of good company. Here's how the year goes.</p>
+  <ol class="timeline">
+    {seasonSteps.map((s) => (
+      <li style={`--dot: var(--${s.color})`}>
+        <span class="dot" aria-hidden="true"></span>
+        <p class="eyebrow when">{s.when}</p>
+        <h3>{s.title}</h3>
+        <p class="text">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .season { padding-top: var(--section-y); padding-bottom: 64px; }
+  h2 { margin-bottom: 8px; font-size: var(--h2); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .intro { margin-bottom: 40px; font-size: var(--story-sm); max-width: 640px; }
+  .timeline {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 3px solid var(--ink);
+  }
+  .timeline li { position: relative; padding: 22px 18px 0 0; }
+  .timeline li:last-child { padding-right: 0; }
+  .dot { position: absolute; top: -8.5px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--dot); }
+  .when { color: var(--text-muted); letter-spacing: 0.1em; margin-top: 6px; }
+  h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
+  .text { font-size: var(--small); color: var(--text-soft); margin-top: 2px; }
+
+  @media (max-width: 860px) {
+    .timeline { grid-template-columns: 1fr; border-top: 0; border-left: 3px solid var(--ink); margin-left: 6px; }
+    .timeline li { padding: 0 0 26px 26px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .dot { top: 4px; left: -8.5px; }
+    .when { margin-top: 0; }
+  }
+</style>

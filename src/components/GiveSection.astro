@@ -1,0 +1,32 @@
+---
+import GiftPicker from './GiftPicker.astro';
+import { site } from '../data/site';
+
+const ein = site.giving.ein.trim();
+const sponsorHref = `mailto:${site.email.general}?subject=${encodeURIComponent('Concert sponsorship or program ad')}`;
+---
+<section id="give" class="give" aria-labelledby="give-title">
+  <div class="wrap give-inner">
+    <div class="copy">
+      <p class="eyebrow">Give</p>
+      <h2 id="give-title">Help keep Delaware singing.</h2>
+      <p class="story lede">
+        Your name joins our donor list in the next concert program. Gifts are tax-deductible; the chorus is a <span class="nowrap">501(c)(3)</span> nonprofit{ein ? <>, EIN {ein}</> : null}.
+      </p>
+      <p class="also">
+        Also: mail a check to {site.mail.short}, or link your Kroger Card to {site.giving.krogerNumber}. Local businesses can <a href={sponsorHref}>sponsor a concert or place a program ad</a>.
+      </p>
+    </div>
+    <GiftPicker />
+  </div>
+</section>
+
+<style>
+  .give { background: var(--tint-help); }
+  .give-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: start; padding-block: var(--section-y); }
+  .eyebrow { color: var(--green-deep); }
+  h2 { margin: 8px 0 16px; font-size: var(--h2-lg); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  .lede { margin-bottom: 20px; font-size: var(--story-sm); }
+  .also { font-size: var(--small); color: var(--text-soft); }
+  @media (max-width: 860px) { .give-inner { grid-template-columns: 1fr; gap: 32px; } }
+</style>

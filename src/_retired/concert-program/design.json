@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T02:04:40.963108+00:00",
+  "title": "Design System: Delaware Community Chorus",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Brand Navy Ink",
+        "canonical": "#012a44",
+        "tonalRamp": [
+          "#000d14",
+          "#001522",
+          "#011d30",
+          "#01253c",
+          "#345569",
+          "#738a98",
+          "#b3bfc7",
+          "#e6eaec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#33526a",
+        "tonalRamp": [
+          "#0f1920",
+          "#1a2935",
+          "#24394a",
+          "#2d485d",
+          "#5c7588",
+          "#8fa0ad",
+          "#c2cbd2",
+          "#ebeef0"
+        ]
+      },
+      "ink-pressed": {
+        "role": "primary",
+        "displayName": "Pressed Navy",
+        "canonical": "#0b3c5e",
+        "tonalRamp": [
+          "#03121c",
+          "#061e2f",
+          "#082a42",
+          "#0a3553",
+          "#3c637e",
+          "#7994a6",
+          "#b6c4cf",
+          "#e7ecef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Program Paper",
+        "canonical": "#fbfbf9",
+        "tonalRamp": [
+          "#4b4b4b",
+          "#7e7e7c",
+          "#b0b0ae",
+          "#dddddb",
+          "#fcfcfa",
+          "#fdfdfc",
+          "#fefefd",
+          "#fffffe"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#eef0f0",
+        "tonalRamp": [
+          "#474848",
+          "#777878",
+          "#a7a8a8",
+          "#d1d3d3",
+          "#f1f3f3",
+          "#f6f7f7",
+          "#fafafa",
+          "#fdfefe"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "#b9c3cb",
+        "tonalRamp": [
+          "#383b3d",
+          "#5c6266",
+          "#82888e",
+          "#a3acb3",
+          "#c7cfd5",
+          "#d8dee2",
+          "#eaedef",
+          "#f8f9fa"
+        ]
+      },
+      "table": {
+        "role": "neutral",
+        "displayName": "Table Grey",
+        "canonical": "#cdd3d8",
+        "tonalRamp": [
+          "#3e3f41",
+          "#666a6c",
+          "#909497",
+          "#b4babe",
+          "#d7dce0",
+          "#e4e7ea",
+          "#f0f2f3",
+          "#fafbfb"
+        ]
+      },
+      "on-stock": {
+        "role": "neutral",
+        "displayName": "Stock White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4d4d4d",
+          "#808080",
+          "#b2b2b2",
+          "#e0e0e0",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "on-stock-soft": {
+        "role": "neutral",
+        "displayName": "Stock Soft",
+        "canonical": "#c4d4e2",
+        "tonalRamp": [
+          "#3b4044",
+          "#626a71",
+          "#89949e",
+          "#acbbc7",
+          "#d0dde8",
+          "#dfe7ef",
+          "#edf2f6",
+          "#f9fbfc"
+        ]
+      },
+      "spine-purple": {
+        "role": "tertiary",
+        "displayName": "Spine Purple",
+        "canonical": "#844198",
+        "tonalRamp": [
+          "#28142e",
+          "#42204c",
+          "#5c2e6a",
+          "#743986",
+          "#9d67ad",
+          "#bb96c6",
+          "#dac6e0",
+          "#f3ecf5"
+        ]
+      },
+      "spine-pink": {
+        "role": "tertiary",
+        "displayName": "Spine Pink",
+        "canonical": "#ce306c",
+        "tonalRamp": [
+          "#3e0e20",
+          "#671836",
+          "#90224c",
+          "#b52a5f",
+          "#d85989",
+          "#e48dae",
+          "#f0c1d3",
+          "#faeaf0"
+        ]
+      },
+      "spine-teal": {
+        "role": "tertiary",
+        "displayName": "Spine Teal",
+        "canonical": "#3197ad",
+        "tonalRamp": [
+          "#0f2d34",
+          "#184c56",
+          "#226a79",
+          "#2b8598",
+          "#5aacbd",
+          "#8ec6d2",
+          "#c1e0e6",
+          "#eaf5f7"
+        ]
+      },
+      "spine-green": {
+        "role": "tertiary",
+        "displayName": "Spine Green",
+        "canonical": "#8bbf42",
+        "tonalRamp": [
+          "#2a3914",
+          "#466021",
+          "#61862e",
+          "#7aa83a",
+          "#a2cc68",
+          "#bfdc97",
+          "#dcecc6",
+          "#f3f9ec"
+        ]
+      },
+      "stock-purple": {
+        "role": "secondary",
+        "displayName": "Purple Card Stock",
+        "canonical": "#6b2f7e",
+        "tonalRamp": [
+          "#200e26",
+          "#36183f",
+          "#4b2158",
+          "#5e296f",
+          "#895998",
+          "#ae8db8",
+          "#d3c1d8",
+          "#f0eaf2"
+        ]
+      },
+      "stock-pink": {
+        "role": "secondary",
+        "displayName": "Pink Card Stock",
+        "canonical": "#a8204f",
+        "tonalRamp": [
+          "#320a18",
+          "#541028",
+          "#761637",
+          "#941c46",
+          "#b94d72",
+          "#cf849e",
+          "#e5bcca",
+          "#f6e9ed"
+        ]
+      }
+    },
+    "stocks": [
+      {
+        "name": "navy",
+        "stock": "#012a44",
+        "onStock": "#ffffff",
+        "onStockSoft": "#c4d4e2",
+        "accent": "#8bbf42",
+        "rule": "rgb(255 255 255 / 0.28)"
+      },
+      {
+        "name": "purple",
+        "stock": "#6b2f7e",
+        "onStock": "#ffffff",
+        "onStockSoft": "#ead9f0",
+        "accent": "#c9e39f",
+        "rule": "rgb(255 255 255 / 0.28)"
+      },
+      {
+        "name": "pink",
+        "stock": "#a8204f",
+        "onStock": "#ffffff",
+        "onStockSoft": "#fbe0ea",
+        "accent": "#ffe3a3",
+        "rule": "rgb(255 255 255 / 0.28)"
+      },
+      {
+        "name": "green",
+        "stock": "#8bbf42",
+        "onStock": "#012a44",
+        "onStockSoft": "#1c3d1a",
+        "accent": "#012a44",
+        "rule": "rgb(1 42 68 / 0.3)"
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cover Title",
+        "purpose": "Concert title on the cover only, max 11ch; W/V/Y tucked -0.09em."
+      },
+      "headline": {
+        "displayName": "Page Title",
+        "purpose": "Inside page titles."
+      },
+      "title": {
+        "displayName": "Concert Name",
+        "purpose": "Season listing entries and the back-cover chorus name."
+      },
+      "work": {
+        "displayName": "Work (italic)",
+        "purpose": "Repertoire titles and the program-TBA placeholder, Bodoni italic."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Opening paragraph of an inside page."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 52ch, lining figures."
+      },
+      "rule-head": {
+        "displayName": "Ruled Head",
+        "purpose": "Section heads under a 2px navy rule; button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Running heads, captions, fine print, nav, flags. The size floor."
+      }
+    },
+    "shadows": [
+      {
+        "name": "program-on-table",
+        "value": "0 1px 2px rgb(1 42 68 / 0.18), 0 18px 40px -18px rgb(1 42 68 / 0.45)",
+        "purpose": "Spreads and back cover resting on the table, desktop only."
+      },
+      {
+        "name": "fold-left",
+        "value": "linear-gradient(270deg, rgb(1 42 68 / 0.07), transparent 3.5rem)",
+        "purpose": "Spine-edge shading, left inside page, desktop."
+      },
+      {
+        "name": "fold-right",
+        "value": "linear-gradient(90deg, rgb(1 42 68 / 0.09), transparent 3.5rem)",
+        "purpose": "Spine-edge shading, right inside page, desktop."
+      },
+      {
+        "name": "page-edge",
+        "value": "inset 0 10px 14px -12px rgb(1 42 68 / 0.25)",
+        "purpose": "Top edge of stacked inside pages, mobile."
+      },
+      {
+        "name": "ticket-inset",
+        "value": "inset 0 0 0 3px var(--stock-accent), inset 0 0 0 4px var(--stock)",
+        "purpose": "Ticket-box hairline inside buttons (not elevation)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Brand easing for button state transitions and the program-open motion."
+      },
+      {
+        "name": "button-state",
+        "value": "180ms",
+        "purpose": "Background, color, and inset-ring transitions on buttons."
+      },
+      {
+        "name": "program-open",
+        "value": "1100ms ease-out 150ms; perspective(2200px) rotateY(-16deg) to none, origin left",
+        "purpose": "The single authored moment: the front inside page opens from the spine, desktop, no-preference motion only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "facts-stack",
+        "value": "520px"
+      },
+      {
+        "name": "compact",
+        "value": "420px"
+      },
+      {
+        "name": "spread",
+        "value": "900px"
+      },
+      {
+        "name": "short-desktop",
+        "value": "max-height 940px"
+      },
+      {
+        "name": "sticky-cover",
+        "value": "min-height 800px"
+      },
+      {
+        "name": "wide",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ticket Button",
+      "kind": "button",
+      "refersTo": "button-ticket",
+      "description": "The one primary action on a card-stock cover: accent fill with an inset hairline like a printed ticket box.",
+      "html": "<div class=\"ds-stock\"><a class=\"ds-btn ds-btn-ticket\" href=\"#\">Get tickets</a></div>",
+      "css": ".ds-stock{background:#012a44;color:#fff;padding:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap}.ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0.8rem 1.5rem;font:700 var(--step-0, 1.25rem)/1.15 var(--text, 'Atkinson Hyperlegible Next', system-ui, sans-serif);text-decoration:none;border:2px solid currentColor;border-radius:2px;transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),color 180ms cubic-bezier(0.16,1,0.3,1),box-shadow 180ms cubic-bezier(0.16,1,0.3,1);cursor:pointer}.ds-btn:active{transform:translateY(1px)}.ds-btn-ticket{background:#8bbf42;color:#012a44;border-color:#8bbf42;box-shadow:inset 0 0 0 3px #8bbf42,inset 0 0 0 4px #012a44}.ds-btn-ticket:hover{box-shadow:inset 0 0 0 5px #8bbf42,inset 0 0 0 6px #012a44}.ds-btn-ticket:focus-visible{outline:3px solid #8bbf42;outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on card stock: transparent with a 2px border in the stock text color.",
+      "html": "<div class=\"ds-stock\"><a class=\"ds-btn ds-btn-quiet\" href=\"#\">Directions</a></div>",
+      "css": ".ds-stock{background:#012a44;color:#fff;padding:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap}.ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0.8rem 1.5rem;font:700 var(--step-0, 1.25rem)/1.15 var(--text, 'Atkinson Hyperlegible Next', system-ui, sans-serif);text-decoration:none;border:2px solid currentColor;border-radius:2px;transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),color 180ms cubic-bezier(0.16,1,0.3,1),box-shadow 180ms cubic-bezier(0.16,1,0.3,1);cursor:pointer}.ds-btn:active{transform:translateY(1px)}.ds-btn-quiet{background:transparent;color:#fff}.ds-btn-quiet:hover{background:rgb(255 255 255 / 0.1)}.ds-btn-quiet:focus-visible{outline:3px solid #8bbf42;outline-offset:3px}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Action on paper inside pages: navy fill with a paper hairline inset.",
+      "html": "<div style=\"background:#fbfbf9;padding:1.5rem\"><a class=\"ds-btn ds-btn-ink\" href=\"#\">Email the Artistic Director</a></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0.8rem 1.5rem;font:700 var(--step-0, 1.25rem)/1.15 var(--text, 'Atkinson Hyperlegible Next', system-ui, sans-serif);text-decoration:none;border:2px solid currentColor;border-radius:2px;transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),color 180ms cubic-bezier(0.16,1,0.3,1),box-shadow 180ms cubic-bezier(0.16,1,0.3,1);cursor:pointer}.ds-btn:active{transform:translateY(1px)}.ds-btn-ink{background:#012a44;color:#fff;border-color:#012a44;box-shadow:inset 0 0 0 3px #012a44,inset 0 0 0 4px #fbfbf9}.ds-btn-ink:hover{background:#0b3c5e;border-color:#0b3c5e;box-shadow:inset 0 0 0 3px #0b3c5e,inset 0 0 0 4px #fbfbf9}.ds-btn-ink:focus-visible{outline:3px solid #012a44;outline-offset:3px}"
+    },
+    {
+      "name": "Masthead Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Four bold links on paper, 44px targets, underline on hover; never collapses to a menu.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Concerts</a><a href=\"#\">Sing with us</a><a href=\"#\">Support</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:0.25rem 1rem;background:#fbfbf9;padding:1rem;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;font-size:1.125rem;color:#012a44;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.3em}.ds-nav a:focus-visible{outline:3px solid #012a44;outline-offset:3px}"
+    },
+    {
+      "name": "Four-Ink Spine",
+      "kind": "custom",
+      "refersTo": "spine",
+      "description": "The binding stripe atop cover and back cover: purple, pink, teal, green in equal quarters.",
+      "html": "<div class=\"ds-spine\"><span></span><span></span><span></span><span></span></div>",
+      "css": ".ds-spine{display:grid;grid-template-columns:repeat(4,1fr);height:11px;border-bottom:3px solid #fbfbf9;width:100%}.ds-spine span:nth-child(1){background:#844198}.ds-spine span:nth-child(2){background:#ce306c}.ds-spine span:nth-child(3){background:#3197ad}.ds-spine span:nth-child(4){background:#8bbf42}"
+    },
+    {
+      "name": "Dot-Leader Listing",
+      "kind": "custom",
+      "refersTo": "leaders",
+      "description": "The program's table: label, dotted leader, bold value with tabular figures.",
+      "html": "<dl class=\"ds-leaders\"><div><dt>Adults</dt><dd>$20</dd></div><div><dt>Students</dt><dd>$5</dd></div><div><dt>Children under 5</dt><dd>Free</dd></div></dl>",
+      "css": ".ds-leaders{display:grid;gap:0.55rem;max-width:40rem;margin:0;padding:1.5rem;background:#fbfbf9;color:#012a44;font:400 1.25rem/1.55 'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-leaders>div{display:flex;align-items:baseline;gap:0.6ch}.ds-leaders dt{flex:none;max-width:60%}.ds-leaders dd{margin:0;flex:1;display:flex;align-items:baseline;gap:0.6ch;justify-content:flex-end;font-weight:700;font-variant-numeric:tabular-nums}.ds-leaders dd::before{content:'';flex:1 1 1.5rem;min-width:1.5rem;border-bottom:2px dotted #b9c3cb;transform:translateY(-0.28em)}"
+    },
+    {
+      "name": "Repertoire Listing",
+      "kind": "custom",
+      "refersTo": "leaders-repertoire",
+      "description": "Works in Bodoni italic, composer regular, joined by a dot leader.",
+      "html": "<dl class=\"ds-rep\"><div><dt>Gloria in D</dt><dd>Vivaldi</dd></div><div><dt>Silent Night</dt><dd>Traditional</dd></div></dl>",
+      "css": ".ds-rep{display:grid;gap:0.55rem;max-width:40rem;margin:0;padding:1.5rem;background:#fbfbf9;color:#012a44;font:400 1.25rem/1.55 'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-rep>div{display:flex;align-items:baseline;gap:0.6ch}.ds-rep dt{flex:none;max-width:60%;font-family:'Bodoni Moda Variable','Bodoni 72',Didot,serif;font-style:italic;font-weight:500;font-size:1.4rem;line-height:1.25}.ds-rep dd{margin:0;flex:1;display:flex;align-items:baseline;gap:0.6ch;justify-content:flex-end}.ds-rep dd::before{content:'';flex:1 1 1.5rem;min-width:1.5rem;border-bottom:2px dotted #b9c3cb;transform:translateY(-0.28em)}"
+    },
+    {
+      "name": "Ruled Section Head with Running Head",
+      "kind": "custom",
+      "refersTo": "rule-head",
+      "description": "Program page furniture: running head over a hairline, Bodoni page title, bold head under a 2px navy rule.",
+      "html": "<div class=\"ds-page\"><div class=\"ds-rh\"><span>Delaware Community Chorus</span><span>About the Chorus</span></div><h2 class=\"ds-pt\">Sing with us</h2><h3 class=\"ds-rhd\">Rehearsals</h3><p class=\"ds-folio\">2</p></div>",
+      "css": ".ds-page{background:#fbfbf9;color:#012a44;padding:2rem;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-rh{display:flex;justify-content:space-between;gap:1rem;font-size:1.125rem;color:#33526a;padding-bottom:0.5rem;border-bottom:1px solid #b9c3cb;margin-bottom:2.5rem}.ds-pt{font-family:'Bodoni Moda Variable','Bodoni 72',Didot,serif;font-weight:600;font-optical-sizing:auto;font-size:2.8rem;line-height:1.02;letter-spacing:-0.01em;margin:0 0 1.5rem}.ds-rhd{font-size:1.25rem;font-weight:700;letter-spacing:0.01em;padding-top:1rem;border-top:2px solid #012a44;margin:0}.ds-folio{text-align:center;font-family:'Bodoni Moda Variable',Didot,serif;font-size:1.75rem;font-variant-numeric:oldstyle-nums;color:#33526a;margin:2rem 0 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Concert Program",
+    "overview": "The site is the printed program a patron is handed at the door: a colored card-stock cover announcing the next concert, inside pages of bright uncoated paper typeset in navy ink, and a card-stock back cover carrying the chorus's particulars. On desktop the program lies open on a cool grey table as two-page spreads with a soft drop shadow and fold shading at the spine; on mobile the pages stack edge to edge and the table disappears. Every device on the page has a print precedent: running heads, folios, dot leaders, ruled section heads, a four-color binding stripe, ticket-box buttons.\n\nDensity is a program's: generous type (body never below about 19px), long single columns capped near 52ch, facts set as tables rather than paragraphs. Expression comes from the Bodoni display face and the card stock color; everything a reader has to act on is in Atkinson Hyperlegible Next, chosen for an older, low-vision-sensitive audience. Brand color is rationed: it lives on the cover stock, the spine stripe, and status marks, never as decoration on the inside pages.\n\nThe world refuses the nonprofit template: no hero photo with overlaid text, no value-prop card grids, no host-credit footer.",
+    "keyCharacteristics": [
+      "One object: cover, inside spreads, back cover, in reading order.",
+      "Card stock outside (per-concert color), paper inside, navy ink throughout.",
+      "Four-color brand spine binds the covers.",
+      "Program typesetting: running head, folio, dot leaders, 2px ruled heads.",
+      "Ticket-box buttons: square rectangles with an inset hairline.",
+      "A single authored motion: the program opens."
+    ],
+    "rules": [
+      {
+        "name": "The Stock Carries the Color Rule",
+        "body": "Brand hue fills only card stock (covers, back cover). Inside pages are paper and navy; the only brand color that reaches them is selection and status marks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spine Order Rule",
+        "body": "The four inks always run purple, pink, teal, green in equal quarters, 11px tall, with a 3px paper gap below. Never reorder, gradient, or use one ink alone as a stripe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stock Contrast Rule",
+        "body": "Every stock defines its own text, soft text, accent, and rule values; a new stock is not added until all four pass AA against it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Faces Rule",
+        "body": "Bodoni sets names (concerts, pages, works, the chorus) and folios. Atkinson sets every fact, label, control, and paragraph. No third face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Legibility Floor Rule",
+        "body": "No text below step--1 (18px minimum). Never uppercase-track labels; hierarchy comes from weight and size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Didone Kerning Rule",
+        "body": "Bodoni W, V, and Y before a lowercase letter are tucked at -0.09em (applied automatically to every display title).",
+        "section": "typography"
+      },
+      {
+        "name": "The Object Shadow Rule",
+        "body": "Shadows belong to the program, never to components. Buttons, images, and listings stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every new surface as a program page: running head, Bodoni page title, ruled section heads, folio.",
+      "**Do** set facts (times, prices, rehearsals, credits) as dot-leader or label/value tables, never as prose or images.",
+      "**Do** keep brand color on card stock, the spine, and status marks; inside pages are paper and navy.",
+      "**Do** give every new card stock its own text, soft text, accent, and rule values, checked to AA.",
+      "**Do** keep touch targets at least 44px and body text at step-0."
+    ],
+    "donts": [
+      "**Don't** set text over photographs or use photos as cover backgrounds; photos are captioned plates on paper.",
+      "**Don't** use Bodoni for body, labels, buttons, or nav.",
+      "**Don't** add shadows, rounding, or gradients to components; depth belongs to the program object.",
+      "**Don't** add a second animation; the program opens once.",
+      "**Don't** build card grids of value props or a host-credit footer."
+    ]
+  }
+}
